@@ -1,0 +1,985 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\setlength{\emergencystretch}{3em}
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Qf}{\mathbb{Q}_5}
+\newcommand{\Zf}{\mathbb{Z}_5}
+\newcommand{\Ufive}{\mathsf{U}_5}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\Or}{\mathcal{O}_r}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\RC}{\mathcal{R}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Fsx}{\mathcal{F}}
+
+\title{A Ramanujan-type degree-five modular equation\\ for a level-30 eta quotient}
+\author{Sumit Kumar Jha\\[2pt]
+\small Plot No.~78, Jal Shakti Vihar, Phase II, Greater Noida, Uttar Pradesh, India\\
+\small \texttt{sumitkumarjha75@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the eta quotient
+\[
+U(\tau)=\frac{\eta(2\tau)^3\eta(3\tau)^3}{\eta(\tau)^2\eta(6\tau)^2\eta(10\tau)\eta(15\tau)}
+\]
+of level $30$. Paudel, Sellers and Wang recently met it in a three-parameter family of functions built from the Rogers--Ramanujan continued fraction. We show that $U$ comes with a companion function $W=q\,(dU/dq)/\Omega$, where $\Omega$ is an explicit weight-two form, and that $W^2=U(U-1)(U-4)(U-5)$. Using the pair $(U,W)$, we write down a polynomial equation of degree five relating $U(\tau)$ and $U(5\tau)$. Modulo $5$ this equation collapses to the Frobenius relation $U(5\tau)\equiv U(\tau)^5$.
+
+Running the equation in the other direction gives closed formulas for the Atkin operator $\Ufive$ applied to $U,U^2,U^3,U^4$. From these we obtain three infinite families of coefficient congruences, modulo $5$, $25$ and $125$.
+
+A second eta quotient connects $U$ to the parameter used by Beukers to study the Ap\'ery numbers. In that coordinate the degree-five equation takes a reciprocal form close to Ramanujan's own modular equations. Evaluating it at the points $i/(5^r\sqrt{30})$ gives a recursion for real algebraic numbers $J_r$. We prove that $J_r$ has degree exactly $5^r$, that $5$ is totally ramified in $\Q(J_r)$, and that the minimal polynomials of related invariants $t_r$ come from a two-term resultant recursion. Finally, we identify $\Q(\sqrt{-30},J_r)$ with the subfield of the ring class field of conductor $5^r$ fixed by the $2$-torsion of the class group. Together these fields form the anticyclotomic $\Z_5$-extension of $\Q(\sqrt{-30})$.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Dedekind eta quotients; modular equations; Atkin operator; coefficient congruences; complex multiplication; ring class fields; anticyclotomic $\Z_5$-extension.
+
+\noindent\textbf{MSC 2020.} Primary 11F03; Secondary 11F20, 11F33, 11R37.
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Ramanujan's 1914 paper \emph{Modular equations and approximations to $\pi$} \cite{Ramanujan} uses modular equations in two ways. Specialised at points of complex multiplication (CM points), they produce algebraic numbers with remarkable properties. Read as identities between $q$-series, they produce arithmetic information about coefficients. This paper develops both directions for one particular function of level $30$.
+
+The function is
+\begin{equation}\label{eq:U-intro}
+U(\tau)=\frac{\eta(2\tau)^3\eta(3\tau)^3}{\eta(\tau)^2\eta(6\tau)^2\eta(10\tau)\eta(15\tau)}
+= q^{-1}+2+2q+q^2-q^3+q^6+q^7-3q^8-\cdots,
+\end{equation}
+where $q=e^{2\pi i\tau}$ and $\eta$ is Dedekind's eta function. Paudel, Sellers and Wang \cite{PSW} introduced a three-parameter family $G(m,n,p)$ of modular functions attached to the Rogers--Ramanujan continued fraction. In their notation $G(0,0,0)=2$ and $G(0,0,1)=U-2$, and the $p$-direction of their recurrence reads
+\[
+G(m,n,p+1)=(U-2)\,G(m,n,p)-G(m,n,p-1).
+\]
+So $U$ governs one direction of that family.
+
+\paragraph{Main results.} We give a short summary here; precise statements are in the body of the paper.
+
+\begin{theoremA}[Sections~\ref{sec:elliptic}--\ref{sec:forward}]
+Let $\Omega(\tau)=f(\tau)+2f(2\tau)$, where $f(\tau)=\eta(\tau)\eta(3\tau)\eta(5\tau)\eta(15\tau)$, and let $W=q\,\frac{dU}{dq}\big/\Omega$. Then
+\[
+W^2=U(U-1)(U-4)(U-5),
+\]
+and this quartic is birational to the elliptic curve $y^2+xy+y=x^3+x^2-5x+2$ of conductor $15$. There are explicit polynomials $\Phi_0,\Phi_1\in\Z[X,Y]$ such that
+\[
+\Phi_0\bigl(U(\tau),U(5\tau)\bigr)+W(\tau)\,\Phi_1\bigl(U(\tau),U(5\tau)\bigr)=0,
+\]
+of degree $5$ in $U(5\tau)$. Modulo $5$ the polynomial $\Phi_0+W\Phi_1$ reduces to $2Y^4(Y-X^5)$, the Frobenius relation $U(5\tau)\equiv U(\tau)^5$.
+\end{theoremA}
+
+\begin{theoremB}[Sections~\ref{sec:U5}--\ref{sec:towers}]
+Let $\xi=\eta(10\tau)^3\eta(15\tau)^3/\bigl(\eta(2\tau)\eta(3\tau)\eta(5\tau)^2\eta(30\tau)^2\bigr)$. The Atkin operator $\Ufive\colon\sum a(n)q^n\mapsto\sum a(5n)q^n$ satisfies
+\[
+\Ufive(U)=3-\xi,\quad \Ufive(U^2)=13-5\xi^2,\quad \Ufive(U^3)=60-25\xi^3,\quad \Ufive(U^4)=281-125\xi^4,
+\]
+and a five-term linear recurrence determines $\Ufive(U^m)$ for every $m$. Writing $U^m=\sum_n a_m(n)q^n$, one has for all $s\ge0$
+\begin{align*}
+a_{5^ks+2}(5^kn)&\equiv 3\,a_s(n)\pmod 5 &&(k\ge1),\\
+a_{5^ks+3}(5^kn)&\equiv 10\,a_s(n)\pmod{25} &&(k\ge2),\\
+a_{5^ks+4}(5^{k-2}n)&\equiv 281\,a_{25s}(n)\pmod{125} &&(k\ge3),
+\end{align*}
+and the coefficients $a_{5^ks+j}(5N)$ vanish modulo the corresponding power of $5$ for all other $N$ (Theorems~\ref{thm:tower5}--\ref{thm:tower125}).
+\end{theoremB}
+
+\begin{theoremC}[Sections~\ref{sec:apery}--\ref{sec:cm}]
+Put $x(\tau)=\eta(2\tau)\eta(3\tau)/\bigl(\eta(\tau)\eta(6\tau)\bigr)$, so that $x^{12}$ is the reciprocal of the Ap\'ery--Beukers parameter. Then
+\[
+\bigl(x(\tau)^5-x(5\tau)\bigr)\bigl(x(5\tau)^5-x(\tau)\bigr)=5\,\bigl(x(\tau)\,x(5\tau)\bigr)^3 .
+\]
+At $\tau_n=i/\sqrt{6\cdot5^n}$ this gives the recursion $(x_n^5-x_{n-2})(x_{n-2}^5-x_n)=5(x_nx_{n-2})^3$ for $x_n=x(\tau_n)$, starting from $x_1=\tfrac{1+\sqrt5}2$.
+\end{theoremC}
+
+\begin{theoremD}[Sections~\ref{sec:tower}--\ref{sec:cft}]
+Let $X_r=x_{2r+1}$, $t_r=X_r-X_r^{-1}$ and $J_r=X_r^{12}+X_r^{-12}$ $(r\ge0)$. For every $r\ge0$:
+\begin{enumerate}[label=(\roman*)]
+\item $\Q(t_r)=\Q(J_r)$ has degree $5^r$ over $\Q$, the prime $5$ is totally ramified in it, and $\Q(t_r)\subset\Q(t_{r+1})$.
+\item The minimal polynomials $M_r$ of $t_r$ satisfy $M_0=T-1$, $M_1=T^5-10T^4-5T^3-40T^2-20T-16$, and
+\[
+\Res_S\bigl(M_r(S),\Fsx(T,S)\bigr)=M_{r-1}(T)^5\,M_{r+1}(T)\qquad(r\ge1),
+\]
+for one fixed symmetric polynomial $\Fsx(T,S)$ of bidegree $(6,6)$.
+\item $K(J_r)$, where $K=\Q(\sqrt{-30})$, is the subfield of the ring class field of conductor $5^r$ fixed by the $2$-torsion of the class group. Its Galois group over $\Q$ is dihedral of order $2\cdot5^r$. The union $\bigcup_rK(J_r)$ is the anticyclotomic $\Z_5$-extension of $K$.
+\end{enumerate}
+\end{theoremD}
+
+Parts (i) and (ii) of Theorem~D use only the modular equation and $5$-adic Newton polygons. Class field theory enters only in~(iii).
+
+\paragraph{Organisation.} Section~\ref{sec:prelim} fixes notation and collects the standard tools. Sections~\ref{sec:elliptic}--\ref{sec:towers} treat the $q$-series side. Sections~\ref{sec:apery}--\ref{sec:cm} pass to CM values. Sections~\ref{sec:tower} and~\ref{sec:cft} contain the arithmetic of the resulting tower. Appendix~\ref{app:verify} describes the computer checks.
+
+\paragraph{On computations.} Several proofs end in a finite check: a $q$-expansion vanishes up to a stated order, a polynomial identity holds, a resultant has a stated value. All such checks are exact integer or rational computations. Decimal values in the text are for illustration only. Scripts that reproduce every check are available at
+\url{https://github.com/ramanujamath/level30-eta-degree5-modular-equation}.
+
+%======================================================================
+\section{Notation and background}\label{sec:prelim}
+%======================================================================
+
+This section collects standard facts. References: \cite{Apostol,Rademacher} for the eta function; \cite{DS,Ono} for modular curves and eta quotients; \cite{Serre} for local fields; \cite{Cox} for ring class fields.
+
+\subsection{Eta quotients}
+Throughout, $\tau$ lies in the upper half-plane $\HH$ and $q=e^{2\pi i\tau}$. Dedekind's eta function is
+\[
+\eta(\tau)=q^{1/24}\prod_{n\ge1}(1-q^n),\qquad\text{and we write}\qquad f_m=f_m(q)=\prod_{n\ge1}(1-q^{mn}),
+\]
+so $\eta(m\tau)=q^{m/24}f_m$. An \emph{eta quotient of level $N$} is a finite product $F(\tau)=\prod_{\delta\mid N}\eta(\delta\tau)^{r_\delta}$ with $r_\delta\in\Z$. Its weight is $k=\frac12\sum r_\delta$. Eta quotients have no zeros or poles in $\HH$.
+
+Let $\Gamma_0(N)$ be the group of matrices $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\Z)$ with $N\mid c$, and let $X_0(N)$ be the compactified quotient $\Gamma_0(N)\backslash(\HH\cup\Q\cup\{\infty\})$. This is a compact Riemann surface. The index of $\Gamma_0(N)$ in $\mathrm{SL}_2(\Z)$ is $N\prod_{p\mid N}(1+1/p)$; for $N=30$ it equals $72$.
+
+\begin{proposition}[Gordon--Hughes--Newman; see {\cite[Thm.~1.64]{Ono}}]\label{prop:newman}
+Let $F=\prod_{\delta\mid N}\eta(\delta\tau)^{r_\delta}$ have integral weight $k$, and suppose
+\[
+\sum_{\delta\mid N}\delta r_\delta\equiv0\pmod{24},\qquad \sum_{\delta\mid N}\frac N\delta r_\delta\equiv0\pmod{24}.
+\]
+Then $F(\gamma\tau)=\chi(d)(c\tau+d)^kF(\tau)$ for all $\gamma\in\Gamma_0(N)$, where $\chi(d)=\left(\frac{(-1)^ks}{d}\right)$ and $s=\prod\delta^{r_\delta}$.
+\end{proposition}
+
+All weight-zero eta quotients used below satisfy these conditions with $s$ the square of a rational number. So $\chi$ is trivial and they are \emph{modular functions} on $\Gamma_0(N)$, i.e.\ meromorphic functions on $X_0(N)$.
+
+\subsection{Cusps and orders}
+Every cusp of $X_0(N)$ is equivalent to some $a/c$ with $c\mid N$ and $\gcd(a,c)=1$. For a fixed $c\mid N$ there are exactly $\varphi(\gcd(c,N/c))$ inequivalent cusps with denominator $c$. The cusp $\infty$ is equivalent to $1/N$, so it has denominator $N$. At a cusp of denominator $c$, the eta quotient $F$ has order
+\begin{equation}\label{eq:ligozat}
+\ord_c(F)=\frac{N}{24\,c\,\gcd(c,N/c)}\sum_{\delta\mid N}\frac{\gcd(c,\delta)^2\,r_\delta}{\delta}
+\end{equation}
+(Ligozat's formula \cite[Thm.~1.65]{Ono}). This order is measured in a local coordinate on $X_0(N)$, so the width of the cusp is already built in, and it is the same for every cusp with denominator $c$. The \emph{degree} of a nonconstant modular function is the total order of its poles. For a weight-zero eta quotient this is $\sum_{c\mid N}\varphi(\gcd(c,N/c))\max(0,-\ord_c F)$.
+
+\subsection{Two finiteness principles}
+\begin{lemma}[valence principle]\label{lem:valence}
+Let $g$ be a meromorphic function on $X_0(N)$ that is holomorphic on $\HH$. Suppose the total order of its poles at the cusps other than $\infty$ is at most $B$, and its $q$-expansion at $\infty$ is $O(q^{B+1})$. Then $g=0$.
+\end{lemma}
+\begin{proof}
+Assume $g\neq0$. Then $g$ has no pole at $\infty$, and a zero there of order at least $B+1$. So it has more zeros than poles, which is impossible for a nonzero meromorphic function on a compact Riemann surface.
+\end{proof}
+
+\begin{lemma}[Sturm bound {\cite{Ono}}]\label{lem:sturm}
+Let $g$ be a holomorphic modular form of weight $k$ on $\Gamma_0(N)$ with a Dirichlet character. If the coefficients of $q^n$ in $g$ vanish for all $n\le \frac{k}{12}[\mathrm{SL}_2(\Z):\Gamma_0(N)]$, then $g=0$.
+\end{lemma}
+
+\subsection{The Atkin operator}
+For a Laurent series $F=\sum a(n)q^n$ put
+\[
+\Ufive F=\sum_n a(5n)q^n=\frac15\sum_{j=0}^4F\bigl(\zeta_5^jq^{1/5}\bigr),\qquad \zeta_5=e^{2\pi i/5}.
+\]
+In terms of $\tau$ this is $\Ufive F(\tau)=\frac15\sum_{j=0}^4F\bigl(\frac{\tau+j}5\bigr)$. We use the extraction rule
+\begin{equation}\label{eq:extract}
+\Ufive\bigl(F(q)\,G(q^5)\bigr)=\Ufive(F)(q)\cdot G(q),
+\end{equation}
+which follows directly from the definition. (We write $\Ufive$ in sans-serif type to keep the operator apart from the function $U$.)
+
+\begin{lemma}\label{lem:U5degree}
+Let $5\mid N$, and let $F$ be a modular function on $\Gamma_0(N)$ that is holomorphic on $\HH$ and has degree $d$. Then $\Ufive F$ is a modular function on $\Gamma_0(N)$, holomorphic on $\HH$, of degree at most $5d$.
+\end{lemma}
+\begin{proof}
+Because $5\mid N$, the five matrices $\left(\begin{smallmatrix}1&j\\0&5\end{smallmatrix}\right)$ with $0\le j\le4$ represent the double coset $\Gamma_0(N)\left(\begin{smallmatrix}1&0\\0&5\end{smallmatrix}\right)\Gamma_0(N)$. Let $\alpha=\left(\begin{smallmatrix}1&0\\0&5\end{smallmatrix}\right)$, so $\alpha\tau=\tau/5$, and let $\Gamma'=\Gamma_0(N)\cap\alpha^{-1}\Gamma_0(N)\alpha$, a subgroup of index $5$ in $\Gamma_0(N)$ \cite[\S5.2]{DS}. The function $G(\tau)=F(\tau/5)$ is invariant under $\Gamma'$, and $\Ufive F$ is the trace of $G$ from $X(\Gamma')$ down to $X_0(N)$. Now $G$ is the pull-back of $F$ along the map $X(\Gamma')\to X_0(N)$, $\tau\mapsto\alpha\tau$, which has degree $[\Gamma_0(N):\alpha\Gamma'\alpha^{-1}]=5$. So the pole divisor of $G$ has degree $5d$. The trace along the degree-$5$ projection $X(\Gamma')\to X_0(N)$ has poles only on the image of that divisor, and their total order is at most $5d$.
+\end{proof}
+
+\subsection{Newton polygons}
+Let $L$ be a finite extension of $\Qf$ and let $v$ be the valuation on an algebraic closure $\overline{\Q}_5$, normalised by $v(5)=1$. For a polynomial $g(u)=\sum_{j=0}^n g_ju^j\in L[u]$ with $g_0g_n\ne0$, the \emph{Newton polygon} is the lower convex hull of the points $(j,v(g_j))$.
+
+\begin{lemma}[{\cite[Ch.~II]{Serre}}]\label{lem:newton}
+If the Newton polygon of $g$ has a segment of slope $-\lambda$ and horizontal length $\ell$, then $g$ has exactly $\ell$ roots (with multiplicity) of valuation $\lambda$ in $\overline{\Q}_5$, and the product of the corresponding linear factors lies in $L[u]$. If $v(L^\times)=\frac1e\Z$ and $e\lambda=a/b$ in lowest terms with $b>0$, then every root of valuation $\lambda$ generates an extension of $L$ whose ramification index, and hence degree, is divisible by $b$.
+\end{lemma}
+
+\subsection{\texorpdfstring{Ring class fields and $\Z_5$-extensions}{Ring class fields and Z5-extensions}}
+Let $K$ be an imaginary quadratic field with ring of integers $\OK$, and let $\mathcal O=\Z+f\OK$ be the order of conductor $f$. Its class group $\Cl(\mathcal O)$ (invertible fractional ideals modulo principal ones) is finite. It is in bijection with $\mathrm{SL}_2(\Z)$-classes of primitive positive definite binary quadratic forms of discriminant $f^2d_K$. The \emph{ring class field} $\RC_{\mathcal O}$ is the abelian extension of $K$ whose Galois group is identified with $\Cl(\mathcal O)$ by the Artin map \cite[\S9]{Cox}. It is Galois over $\Q$, and complex conjugation acts on $\Gal(\RC_{\mathcal O}/K)$ by inversion. Hence $\Gal(\RC_{\mathcal O}/\Q)\cong\Cl(\mathcal O)\rtimes C_2$ with $C_2$ acting by $g\mapsto g^{-1}$; such a group is called \emph{generalised dihedral}.
+
+A \emph{$\Z_5$-extension} of $K$ is a Galois extension $L_\infty/K$ with $\Gal(L_\infty/K)\cong\Z_5$. It is \emph{anticyclotomic} if $L_\infty$ is Galois over $\Q$ and complex conjugation $\iota$ satisfies $\iota\gamma\iota^{-1}=\gamma^{-1}$ for all $\gamma\in\Gal(L_\infty/K)$.
+
+%======================================================================
+\section{\texorpdfstring{The function $U$ and its elliptic curve}{The function U and its elliptic curve}}\label{sec:elliptic}
+%======================================================================
+
+Let $U$ be the eta quotient~\eqref{eq:U-intro}:
+\[
+U(\tau)=\frac{\eta(2\tau)^3\eta(3\tau)^3}{\eta(\tau)^2\eta(6\tau)^2\eta(10\tau)\eta(15\tau)}=q^{-1}\frac{f_2^3f_3^3}{f_1^2f_6^2f_{10}f_{15}}.
+\]
+Its expansion begins
+\[
+U=q^{-1}+2+2q+q^2-q^3+q^6+q^7-3q^8-q^9-q^{10}+3q^{11}+2q^{12}-3q^{13}+2q^{14}-q^{15}+\cdots.
+\]
+The exponents $(r_1,r_2,r_3,r_6,r_{10},r_{15})=(-2,3,3,-2,-1,-1)$ give $\sum\delta r_\delta=-24$, $\sum(30/\delta)r_\delta=0$, and $s=1/25$. By Proposition~\ref{prop:newman}, $U$ is a modular function on $\Gamma_0(30)$. Each divisor $c$ of $30$ carries exactly one cusp, and~\eqref{eq:ligozat} gives
+\begin{center}
+\begin{tabular}{c|cccccccc}
+$c$ & 1 & 2 & 3 & 5 & 6 & 10 & 15 & 30\\\hline
+$\ord_c(U)$ & 0 & 2 & 2 & $-1$ & 0 & $-1$ & $-1$ & $-1$
+\end{tabular}
+\end{center}
+So $U\colon X_0(30)\to\mathbb P^1$ has degree $4$, with simple poles at the four cusps of denominator $5,10,15,30$.
+
+\subsection{\texorpdfstring{The companion function $W$}{The companion function W}}
+Let $D=q\frac{d}{dq}=\frac1{2\pi i}\frac{d}{d\tau}$ and
+\[
+f(\tau)=\eta(\tau)\eta(3\tau)\eta(5\tau)\eta(15\tau)=q-q^2-q^3+\cdots,\qquad \Omega(\tau)=f(\tau)+2f(2\tau).
+\]
+Here $f$ is the weight-two newform of level $15$ and $f(2\tau)$ is an oldform of level $30$, so $\Omega$ is a holomorphic weight-two form on $\Gamma_0(30)$. Since $U$ has weight $0$, $DU$ transforms like a form of weight $2$. Hence
+\[
+W(\tau)=\frac{DU(\tau)}{\Omega(\tau)}=-q^{-2}+\cdots
+\]
+is a meromorphic modular function on $\Gamma_0(30)$.
+
+\begin{theorem}\label{thm:elliptic}
+$W^2=U(U-1)(U-4)(U-5)$.
+\end{theorem}
+\begin{proof}
+Write $U=A_0/B_0$ with the weight-three eta products $A_0=\eta(2\tau)^3\eta(3\tau)^3$ and $B_0=\eta(\tau)^2\eta(6\tau)^2\eta(10\tau)\eta(15\tau)$. Then $DU=(B_0DA_0-A_0DB_0)/B_0^2$. Clearing denominators, the claim becomes $g=0$, where
+\[
+g=\bigl(B_0DA_0-A_0DB_0\bigr)^2-\Omega^2A_0(A_0-B_0)(A_0-4B_0)(A_0-5B_0).
+\]
+Since $U=A_0/B_0$ is $\Gamma_0(30)$-invariant, $A_0$ and $B_0$ transform with the same multiplier $\mu$ in weight $3$. Differentiating $A_0(\gamma\tau)=\mu(\gamma)(c\tau+d)^3A_0(\tau)$ and the analogous identity for $B_0$, the extra terms cancel in $B_0DA_0-A_0DB_0$. So this combination transforms with weight $8$ and multiplier $\mu^2$. Both $A_0$ and $B_0$ are holomorphic at every cusp, since their orders~\eqref{eq:ligozat} are nonnegative. The same cancellation at each cusp shows that $B_0DA_0-A_0DB_0$ is holomorphic there too.
+
+Hence $g$ is a holomorphic form of weight $16$ with multiplier $\mu^4$. Multiply it by the weight-two eta product
+\[
+C=\eta(5\tau)\eta(10\tau)\eta(15\tau)\eta(30\tau).
+\]
+The multiplier of
+\[
+A_0^4C=\eta(2\tau)^{12}\eta(3\tau)^{12}\eta(5\tau)\eta(10\tau)\eta(15\tau)\eta(30\tau)
+\]
+satisfies both congruences of Proposition~\ref{prop:newman} (the two sums are $120$ and $312$). So $Cg$ is a holomorphic modular form of weight $18$ on $\Gamma_0(30)$ with a Dirichlet character. Its Sturm bound is $\frac{18}{12}\cdot72=108$. An exact expansion of $Cg$ vanishes through $q^{150}$, so $Cg=0$ by Lemma~\ref{lem:sturm}.
+\end{proof}
+
+Since $W^2$ is a polynomial in $U$, $W$ is holomorphic on $\HH$. At a cusp where $U$ has a pole, $\ord_c(W)=2\ord_c(U)$; elsewhere $W$ has no pole.
+
+\begin{proposition}\label{prop:weierstrass}
+The substitution
+\[
+x=2-\frac5U,\qquad y=\frac12\Bigl(\frac{5W}{U^2}+\frac5U-3\Bigr),\qquad\text{with inverse}\qquad U=\frac5{2-x},\quad W=\frac{5(2y+x+1)}{(2-x)^2},
+\]
+maps the curve $W^2=U(U-1)(U-4)(U-5)$ birationally onto
+\[
+E_{15}\colon\ y^2+xy+y=x^3+x^2-5x+2,
+\]
+which is the curve 15.a6 (Cremona 15a3) of the LMFDB \cite{LMFDB}. It has discriminant $225$ and $j$-invariant $13997521/225=241^3/(3^2\cdot5^2)$.
+\end{proposition}
+\begin{proof}
+Substitute and reduce with $W^2=U(U-1)(U-4)(U-5)$; the difference of the two sides of the Weierstrass equation is identically $0$. The invariants follow from the standard formulas for $[a_1,a_2,a_3,a_4,a_6]=[1,1,1,-5,2]$.
+\end{proof}
+
+%======================================================================
+\section{The forward degree-five relation}\label{sec:forward}
+%======================================================================
+
+Put $X=U(\tau)$, $Y=U(5\tau)$ and $W=W(\tau)$. Define
+\begin{align*}
+\Phi_0(X,Y)={}&2Y^5-X(2X^4-25X^3+110X^2-200X+135)Y^4\\
+&+5X(4X^4-40X^3+120X^2-105X+45)Y^3\\
+&-25X(6X^4-60X^3+177X^2-135X+20)Y^2\\
+&+125X(4X^4-40X^3+117X^2-85X+10)Y\\
+&-625X(X^4-10X^3+29X^2-20X+2),\\[4pt]
+\Phi_1(X,Y)={}&5(X^2-5X+3)Y^4-5(4X^3-20X^2+10X+5)Y^3+75X(2X^2-10X+5)Y^2\\
+&-125X(2X-9)(2X-1)Y+625X(X^2-5X+2),
+\end{align*}
+and $\Phi(X,Y,W)=\Phi_0(X,Y)+W\,\Phi_1(X,Y)$.
+
+\begin{theorem}\label{thm:quintic}
+$\Phi\bigl(U(\tau),U(5\tau),W(\tau)\bigr)=0$.
+\end{theorem}
+\begin{proof}
+All three functions are modular on $\Gamma_0(150)$ and holomorphic on $\HH$. Formula~\eqref{eq:ligozat} at level $150$ gives the following orders, where $\#$ denotes the number of cusps with denominator $c$:
+\begin{center}
+\begin{tabular}{c|cccccccccccc}
+$c$ & 1&2&3&5&6&10&15&25&30&50&75&150\\\hline
+$\#$ & 1&1&1&4&1&4&4&1&4&1&1&1\\
+$\ord_c U(\tau)$ & 0&10&10&$-1$&0&$-1$&$-1$&$-1$&$-1$&$-1$&$-1$&$-1$\\
+$\ord_c U(5\tau)$ & 0&2&2&0&0&2&2&$-5$&0&$-5$&$-5$&$-5$\\
+pole bound for $\Phi$ & 0&0&0&5&0&5&5&25&5&25&25&25
+\end{tabular}
+\end{center}
+The last row is $-\min(0,\,a\,\ord_cX+b\,\ord_cY+e\,\ord_cW)$, minimised over the monomials $X^aY^bW^e$ that occur in $\Phi$, with $\ord_cW=2\ord_cX$ when $\ord_cX<0$ and $\ord_cW\ge0$ otherwise. Away from $\infty$ (the cusp $c=150$), the total pole order of $\Phi$ is therefore at most
+\[
+4\cdot5+4\cdot5+4\cdot5+25+4\cdot5+25+25=155 .
+\]
+An exact computation shows that the $q$-expansion of $\Phi\bigl(U(\tau),U(5\tau),W(\tau)\bigr)$ is $O(q^{181})$. Lemma~\ref{lem:valence} finishes the proof.
+\end{proof}
+
+\begin{remark}
+Since $5\mid30$, we have $[\Gamma_0(30):\Gamma_0(150)]=5$, so five is the natural degree of the correspondence $\tau\mapsto5\tau$ on the double cover defined by $W$. Eliminating $W$ by means of Theorem~\ref{thm:elliptic} gives the relation $\Phi_0^2-X(X-1)(X-4)(X-5)\Phi_1^2=0$ of bidegree $(10,10)$ between $U(\tau)$ and $U(5\tau)$.
+\end{remark}
+
+\subsection{Reduction modulo five}
+Congruences between Laurent series are meant coefficient by coefficient.
+
+\begin{proposition}\label{prop:mod5}
+\begin{enumerate}[label=(\alph*)]
+\item $\Phi_1\equiv0$ and $\Phi_0\equiv2Y^4(Y-X^5)\pmod 5$.
+\item Substituting $Y=X^5+5Z$, the polynomial $\Phi(X,X^5+5Z,W)$ is divisible by $5$, and
+\[
+\tfrac15\,\Phi(X,X^5+5Z,W)\equiv X^{18}\bigl(2X^2Z+W(X^2-1)^2+3X^5+3X^3+4X^2\bigr)\pmod 5 .
+\]
+\item Consequently
+\[
+U(5\tau)\equiv U(\tau)^5+5\Bigl[U(\tau)^3+U(\tau)+3+2W(\tau)\bigl(U(\tau)-U(\tau)^{-1}\bigr)^2\Bigr]\pmod{25}.
+\]
+\item Let $g(Z)=\frac15\Phi(U,U^5+5Z,W)$. For every $k\ge1$, $Z=(U(5\tau)-U(\tau)^5)/5$ is the only root of $g$ in $(\Z/5^k\Z)((q))$. So Newton's iteration $Z\mapsto Z-g(Z)/g'(Z)$, started from the solution in (c), determines $U(5\tau)$ modulo any power of $5$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) and (b) are direct polynomial computations. For (c), recall that $F(q^5)\equiv F(q)^5\pmod5$ for every $F\in\Z((q))$. So $Z=(U(5\tau)-U(\tau)^5)/5$ lies in $\Z((q))$. Theorem~\ref{thm:quintic} and (b) give $X^{18}(2X^2Z+\dots)\equiv0\pmod5$. Since $X=U$ is invertible in $\mathbb F_5((q))$, we can solve for $Z$, using $-1/2\equiv2\pmod5$.
+
+For (d): by (b), $g$ is linear in $Z$ modulo $5$ with leading coefficient $2X^{20}$, a unit of $\mathbb F_5((q))$. So $g$ has exactly one root modulo $5$, and $g'\equiv2X^{20}$ is a unit there. In $(\Z/5^k\Z)((q))$ the ideal $(5)$ is nilpotent, so Hensel's lemma gives a unique root lifting it. (We deliberately work in $(\Z/5^k\Z)((q))$ rather than in $\Zf((q))$, which is not $5$-adically complete.)
+\end{proof}
+
+\begin{remark}[a heuristic picture]
+Modulo $5$ the elliptic relation becomes $W^2\equiv X^2(X^2-1)$, a curve with a node. Putting $T=W/X$, one gets $(X+T)(X-T)=1$, so $R=X+T$ is a multiplicative coordinate with $X=\frac12(R+R^{-1})$. The relation $Y\equiv X^5$ then reads $S+S^{-1}=R^5+R^{-5}$ for the analogous coordinate $S$ of $Y$. This explains why the reduction in (a) is a Frobenius relation, and why the norm $\Phi_0^2-X(X-1)(X-4)(X-5)\Phi_1^2$ contains $(Y-X^5)^2$ modulo $5$. We do not use this picture in any proof.
+\end{remark}
+
+%======================================================================
+\section{\texorpdfstring{The Atkin operator on powers of $U$}{The Atkin operator on powers of U}}\label{sec:U5}
+%======================================================================
+
+\subsection{A second coordinate}
+\begin{proposition}\label{prop:U-5}
+\[
+U-5=\frac{\eta(\tau)^3\eta(6\tau)^3}{\eta(2\tau)^2\eta(3\tau)^2\eta(5\tau)\eta(30\tau)} .
+\]
+\end{proposition}
+\begin{proof}
+Both sides are modular functions on $\Gamma_0(30)$. By~\eqref{eq:ligozat}, each has at most simple poles, and only at the cusps of denominator $5,10,15,30$. So the difference has at most $4$ poles, counted with multiplicity. Its $q$-expansion is $O(q^5)$, and Lemma~\ref{lem:valence} applies.
+\end{proof}
+
+\begin{proposition}\label{prop:xi}
+The function $\xi=\frac12\Bigl(1+\frac{W}{U(5-U)}\Bigr)$ is the eta quotient
+\[
+\xi=\frac{\eta(10\tau)^3\eta(15\tau)^3}{\eta(2\tau)\eta(3\tau)\eta(5\tau)^2\eta(30\tau)^2}=1+q^2+q^3+2q^4+3q^5+5q^6+4q^7+9q^8+10q^9+\cdots,
+\]
+and
+\[
+\xi-1=\frac{\eta(5\tau)^3\eta(30\tau)^3}{\eta(\tau)\eta(6\tau)\eta(10\tau)^2\eta(15\tau)^2},\qquad U(U-5)\,\xi(\xi-1)=1 .
+\]
+The function $\xi$ has degree $4$ on $X_0(30)$, with simple poles at the cusps of denominator $1,2,3,6$.
+\end{proposition}
+\begin{proof}
+Let $\Xi$ and $\Xi_1$ be the two eta quotients displayed. Their orders at the cusps $c=1,2,3,5,6,10,15,30$ are $(-1,-1,-1,0,-1,2,2,0)$ and $(-1,-1,-1,2,-1,0,0,2)$. So $\Xi-\Xi_1-1$ has at most four poles. It is $O(q^6)$, hence identically $0$ by Lemma~\ref{lem:valence}. Comparing exponents, $\Xi\,\Xi_1=1/(U(U-5))$, using Proposition~\ref{prop:U-5}. Therefore $\Xi$ is a root of $T(T-1)=1/(U(U-5))$.
+
+On the other hand, by Theorem~\ref{thm:elliptic},
+\[
+\xi(\xi-1)=\frac14\Bigl(\frac{W^2}{U^2(U-5)^2}-1\Bigr)=\frac{(U-1)(U-4)-U(U-5)}{4U(U-5)}=\frac1{U(U-5)} .
+\]
+So $\xi$ is a root of the same quadratic. Its two roots are $\xi$ and $1-\xi$. Since $W/(U(5-U))=1+O(q)$, we have $\xi=1+O(q)$ and $1-\xi=O(q)$. As $\Xi=1+O(q)$, it follows that $\Xi=\xi$.
+\end{proof}
+
+Note in particular that $\xi\in\Z[[q]]$, although its definition involves $W$.
+
+\subsection{The first four traces}
+For $m\ge0$ write $\cT_m=\Ufive(U^m)$, so $\cT_0=1$.
+
+\begin{theorem}\label{thm:traces}
+\[
+\cT_1=3-\xi,\qquad\cT_2=13-5\xi^2,\qquad\cT_3=60-25\xi^3,\qquad\cT_4=281-125\xi^4 .
+\]
+Equivalently, $\cT_r=\kappa_r+5^{r-1}(1-\xi^r)$ for $1\le r\le4$, where $\kappa_r$ is the constant term of $U^r$; here $(\kappa_1,\kappa_2,\kappa_3,\kappa_4)=(2,8,35,156)$.
+\end{theorem}
+\begin{proof}
+$U^r$ has degree $4r$ on $X_0(30)$, so $\cT_r$ has degree at most $20r$ by Lemma~\ref{lem:U5degree}. The right-hand side has degree at most $4r$ by Proposition~\ref{prop:xi}. The difference therefore has at most $24r\le96$ poles. Its expansion is $O(q^{126})$ for each $r\le4$, so it vanishes by Lemma~\ref{lem:valence}.
+\end{proof}
+
+\subsection{The reverse quintic and all higher traces}
+Let $u_j=U\bigl(\frac{\tau+j}5\bigr)$ for $0\le j\le4$. These are the five values $U(\zeta_5^jq^{1/5})$, and their $m$-th power sum is $5\cT_m$.
+
+\begin{proposition}\label{prop:reverse}
+The $u_j$ are the roots of
+\[
+\Psi(T)=T^5-e_1T^4+e_2T^3-e_3T^2+e_4T-e_5,
+\]
+where
+\begin{align*}
+e_1&=-5(\xi-3), & e_2&=5(5\xi^2-15\xi+16),\\
+e_3&=-25(5\xi^3-15\xi^2+16\xi-7), & e_4&=5(125\xi^4-375\xi^3+400\xi^2-175\xi+26),\\
+e_5&=\frac{U^3}{(U-5)^2}=U^5\xi^2(\xi-1)^2 .
+\end{align*}
+\end{proposition}
+\begin{proof}
+Newton's identities turn the power sums $5\cT_1,\dots,5\cT_4$ of Theorem~\ref{thm:traces} into $e_1,\dots,e_4$. For $e_5=\prod_ju_j$ we use the product rules
+\[
+\prod_{j=0}^4f_d(\zeta_5^jq^{1/5})=
+\begin{cases}f_d(q)^6/f_{5d}(q),&5\nmid d,\\ f_{d/5}(q)^5,&5\mid d,\end{cases}
+\]
+which follow by grouping the factors $1-\zeta_5^{jdn}q^{dn/5}$ according to whether $5\mid n$. Applying them to the product formula for $U$ gives $\prod_ju_j=q^{-1}f_2^{13}f_3^{13}f_5^2f_{30}^2/(f_1^{12}f_6^{12}f_{10}^3f_{15}^3)$. By Proposition~\ref{prop:U-5} this equals $U^3/(U-5)^2$. The second expression for $e_5$ follows from $U(U-5)\xi(\xi-1)=1$.
+\end{proof}
+
+\begin{theorem}[Newton recurrence]\label{thm:recurrence}
+For all $m\ge5$,
+\[
+\cT_m=e_1\cT_{m-1}-e_2\cT_{m-2}+e_3\cT_{m-3}-e_4\cT_{m-4}+e_5\cT_{m-5}.
+\]
+Together with Theorem~\ref{thm:traces}, this determines $\Ufive(U^m)$ for all $m\ge0$.
+\end{theorem}
+\begin{proof}
+Let $p_m=\sum_ju_j^m=5\cT_m$. For $m\ge6$, Newton's identity for the roots of $\Psi$ is the displayed recurrence for the $p_m$. For $m=5$ its last term is $5e_5$, which equals $e_5p_0$ because $p_0=5$. Dividing by $5$ gives the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:mod5}
+Since $e_1,\dots,e_4\equiv0$ and $e_5\equiv U\pmod 5$ in $\Z((q))$,
+\[
+\Ufive(U^{5s+r})\equiv U^s\,\Ufive(U^r)\pmod5\qquad(s\ge0,\ 0\le r\le4).
+\]
+Explicitly, $\Ufive(U^{5s})\equiv U^s$, $\Ufive(U^{5s+1})\equiv U^s(3-\xi)$, $\Ufive(U^{5s+2})\equiv3U^s$, $\Ufive(U^{5s+3})\equiv0$ and $\Ufive(U^{5s+4})\equiv U^s$ modulo $5$. In particular, $m\equiv3\pmod5$ is the only residue class for which $\Ufive(U^m)$ vanishes modulo $5$.
+\end{corollary}
+
+%======================================================================
+\section{Three congruence towers}\label{sec:towers}
+%======================================================================
+
+Write $U(q)^m=\sum_{n}a_m(n)q^n$. All $a_m(n)$ are integers, and only finitely many have $n<0$.
+
+\begin{lemma}\label{lem:frob}
+For $F\in\Z((q))$, $a\ge1$ and $s\ge0$,
+\[
+F(q)^{5^as}\equiv F(q^5)^{5^{a-1}s}\pmod{5^a}.
+\]
+\end{lemma}
+\begin{proof}
+For $a=1$ this is $F(q)^5\equiv F(q^5)\pmod5$. If $A\equiv B\pmod{5^a}$, then $A^5-B^5=(A-B)(A^4+A^3B+\cdots+B^4)$, and the second factor is $\equiv5B^4\equiv0\pmod5$. So $A^5\equiv B^5\pmod{5^{a+1}}$, and induction on $a$ gives the claim for $s=1$. Raising to the power $s$ gives the general case.
+\end{proof}
+
+Applying the lemma repeatedly, and keeping the modulus fixed, gives
+\begin{equation}\label{eq:iter}
+U(q)^{5^ks}\equiv U\bigl(q^{5^{k-a+1}}\bigr)^{5^{a-1}s}\pmod{5^a}\qquad(k\ge a-1).
+\end{equation}
+
+\begin{theorem}[modulo $5$]\label{thm:tower5}
+For $k\ge1$ and $s\ge0$, $\Ufive\bigl(U^{5^ks+2}\bigr)\equiv3\,U\bigl(q^{5^{k-1}}\bigr)^s\pmod5$. Consequently $a_{5^ks+2}(5N)\equiv0\pmod5$ if $5^{k-1}\nmid N$, and $a_{5^ks+2}(5^kn)\equiv3\,a_s(n)\pmod5$.
+\end{theorem}
+\begin{proof}
+By~\eqref{eq:iter} with $a=1$, $U^{5^ks}\equiv U(q^{5^k})^s$. By~\eqref{eq:extract}, $\Ufive(U^2\,U(q^{5^k})^s)=\Ufive(U^2)\,U(q^{5^{k-1}})^s$, and $\Ufive(U^2)=13-5\xi^2\equiv3$.
+\end{proof}
+
+\begin{theorem}[modulo $25$]\label{thm:tower25}
+For $k\ge2$ and $s\ge0$, $\Ufive\bigl(U^{5^ks+3}\bigr)\equiv10\,U\bigl(q^{5^{k-1}}\bigr)^s\pmod{25}$. Consequently $a_{5^ks+3}(5N)\equiv0\pmod{25}$ if $5^{k-1}\nmid N$, and $a_{5^ks+3}(5^kn)\equiv10\,a_s(n)\pmod{25}$.
+\end{theorem}
+\begin{proof}
+By~\eqref{eq:iter} with $a=2$, $U^{5^ks}\equiv U(q^{5^{k-1}})^{5s}\pmod{25}$. Hence
+\[
+\Ufive(U^{5^ks+3})\equiv\Ufive(U^3)\,U(q^{5^{k-2}})^{5s}\equiv10\,U(q^{5^{k-2}})^{5s}\pmod{25},
+\]
+because $\Ufive(U^3)=60-25\xi^3\equiv10$. Finally $U(q^{5^{k-2}})^{5s}\equiv U(q^{5^{k-1}})^s\pmod5$, and multiplying by $10$ turns this into a congruence modulo $25$.
+\end{proof}
+
+\begin{theorem}[modulo $125$]\label{thm:tower125}
+For $k\ge3$ and $s\ge0$,
+\[
+\Ufive\bigl(U^{5^ks+4}\bigr)\equiv281\,U\bigl(q^{5^{k-3}}\bigr)^{25s}\pmod{125}.
+\]
+Consequently $a_{5^ks+4}(5N)\equiv0\pmod{125}$ if $5^{k-3}\nmid N$, and $a_{5^ks+4}(5^{k-2}n)\equiv281\,a_{25s}(n)\pmod{125}$.
+\end{theorem}
+\begin{proof}
+By~\eqref{eq:iter} with $a=3$, $U^{5^ks}\equiv U(q^{5^{k-2}})^{25s}\pmod{125}$. Therefore
+\[
+\Ufive(U^{5^ks+4})\equiv\Ufive(U^4)\,U(q^{5^{k-3}})^{25s}\pmod{125},
+\]
+and $\Ufive(U^4)=281-125\xi^4\equiv281\pmod{125}$.
+\end{proof}
+
+\begin{remark}
+The three towers start from $\Ufive(U^2)\equiv3\pmod5$, $\Ufive(U^3)\equiv10\pmod{25}$ and $\Ufive(U^4)\equiv281\pmod{125}$. These hold because, in Theorem~\ref{thm:traces}, the nonconstant part $-5^{r-1}\xi^r$ of $\cT_r$ is divisible by $5^{r-1}$. The lower bounds on $k$ are needed: a direct computation shows that $\Ufive(U^{8})\not\equiv10\,U(q)\pmod{25}$, and similarly that $\Ufive(U^{29})\not\equiv281\,U(q)^5\pmod{125}$.
+\end{remark}
+
+%======================================================================
+\section{The Ap\'ery--Beukers parameter and a singular value}\label{sec:apery}
+%======================================================================
+
+Let
+\[
+h(\tau)=\Bigl(\frac{\eta(\tau)\eta(6\tau)}{\eta(2\tau)\eta(3\tau)}\Bigr)^{12},\qquad g(\tau)=\frac{\eta(2\tau)^7\eta(3\tau)^7}{\eta(\tau)^5\eta(6\tau)^5} .
+\]
+Beukers \cite{Beukers} showed that the Ap\'ery numbers $A_n=\sum_{k=0}^n\binom nk^2\binom{n+k}k^2$, which appear in Ap\'ery's proof of the irrationality of $\zeta(3)$, satisfy $g=\sum_{n\ge0}A_nh^n$; see also \cite{HPR}.
+
+\begin{proposition}\label{prop:hU}
+\[
+h=\frac{(U-5)^2}{U^3\xi}.
+\]
+With $z=1/U$, the functions $h$ and $z$ satisfy
+\begin{equation}\label{eq:hz}
+z\,h^2+(1-5z)^3h-z(1-5z)^5=0 .
+\end{equation}
+The branch with $h=z+O(z^2)$ is
+\begin{align*}
+h&=\frac{(1-5z)^{5/2}\sqrt{(1-z)(1-4z)}-(1-5z)^3}{2z}\\
+&=z-10z^2+24z^3+5z^4+2z^5-5z^7-25z^8-111z^9+\cdots.
+\end{align*}
+\end{proposition}
+\begin{proof}
+The first formula is an identity of eta exponents, using Propositions~\ref{prop:U-5} and~\ref{prop:xi}. Substituting $\xi=z(1-5z)^2/h$, which is the first formula rewritten, into $U(U-5)\xi(\xi-1)=1$ gives~\eqref{eq:hz}. The discriminant of~\eqref{eq:hz} as a quadratic in $h$ is $(1-5z)^5(1-z)(1-4z)$. Up to the square factor $(1-5z)^4$, this is the elliptic curve $Y^2=(1-z)(1-4z)(1-5z)$, which is Theorem~\ref{thm:elliptic} rewritten in $z=1/U$.
+\end{proof}
+
+\begin{proposition}\label{prop:singular}
+At $\tau=i/\sqrt6$,
+\[
+U\Bigl(\frac i{\sqrt6}\Bigr)=\frac52\bigl(1+2\sqrt2+\sqrt5\bigr),\qquad \xi\Bigl(\frac i{\sqrt6}\Bigr)=\frac12+\frac{\sqrt2}5+\frac{\sqrt5}{10}.
+\]
+\end{proposition}
+\begin{proof}
+Beukers \cite[Prop.~2.1]{Beukers} gives $h(i/\sqrt6)=(\sqrt2-1)^4$. For this value of $h$, the left side of~\eqref{eq:hz} factors over $\Q(\sqrt2)$ as
+\[
+-\bigl(25z^2+5(\sqrt2-3)z+\sqrt2-1\bigr)^2\bigl(5z^2+(1-2\sqrt2)z+3-2\sqrt2\bigr).
+\]
+The second quadratic has no real root. The first has roots $z=\bigl(3-\sqrt2\pm\sqrt5(\sqrt2-1)\bigr)/10$. The value $z=1/U(i/\sqrt6)$ is real and positive, and numerically it is the smaller root,
+\[
+z=\frac{3+\sqrt5-\sqrt2-\sqrt{10}}{10}.
+\]
+Inverting gives $U$. The value of $\xi$ then follows from $h=(U-5)^2/(U^3\xi)$.
+\end{proof}
+
+%======================================================================
+\section{A reciprocal degree-five equation}\label{sec:reciprocal}
+%======================================================================
+
+Set
+\[
+x(\tau)=\frac{\eta(2\tau)\eta(3\tau)}{\eta(\tau)\eta(6\tau)}=q^{-1/12}\prod_{3\nmid n}(1+q^n),\qquad H=x^{12}=h^{-1}.
+\]
+The product formula follows from $f_2f_3/(f_1f_6)=\prod(1+q^n)/\prod(1+q^{3n})$. Comparing eta exponents with Propositions~\ref{prop:U-5}, \ref{prop:xi} and~\ref{prop:hU} gives
+\[
+H=\frac{U^3\xi}{(U-5)^2},\qquad H(5\tau)=U^3(U-5)^2\xi^5 .
+\]
+Define the eta quotients
+\[
+P=\frac{x(\tau)^5}{x(5\tau)},\qquad Q=\Bigl(\frac{x(5\tau)}{x(\tau)}\Bigr)^3 .
+\]
+Then $P^{12}=H^5/H(5\tau)=U^{12}/(U-5)^{12}$ and $Q^4=H(5\tau)/H=(U-5)^4\xi^4$. Comparing eta exponents directly, one gets
+\begin{equation}\label{eq:PQ}
+P=\frac U{U-5},\qquad Q=(U-5)\,\xi .
+\end{equation}
+
+\begin{theorem}\label{thm:reciprocal}
+$(P-1)(PQ^2-1)=5PQ$; equivalently $PQ+\dfrac1{PQ}=Q+\dfrac1Q+5$. In terms of $x$,
+\begin{equation}\label{eq:xrec}
+\bigl(x(\tau)^5-x(5\tau)\bigr)\bigl(x(5\tau)^5-x(\tau)\bigr)=5\,\bigl(x(\tau)x(5\tau)\bigr)^3 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By~\eqref{eq:PQ} and $U(U-5)\xi(\xi-1)=1$,
+\[
+PQ^2-1=U(U-5)\xi^2-1=U(U-5)\xi=(U-5)PQ .
+\]
+Since $P-1=5/(U-5)$, multiplying gives the first identity. Substituting $P=x^5/x(5\tau)$ and $Q=x(5\tau)^3/x^3$ and clearing denominators gives~\eqref{eq:xrec}.
+\end{proof}
+
+Note that $PQ=(H\cdot H(5\tau))^{1/6}$ and $Q=(H(5\tau)/H)^{1/4}$ with the branches given by eta quotients. So the second form of the theorem reads
+\[
+(HH_5)^{1/6}+(HH_5)^{-1/6}=(H_5/H)^{1/4}+(H/H_5)^{1/4}+5,\qquad H_5=H(5\tau).
+\]
+This is close in shape to Ramanujan's degree-five equations.
+
+%======================================================================
+\section{The CM recursion}\label{sec:cm}
+%======================================================================
+
+The function $x$ is invariant under the Fricke involution $\tau\mapsto-1/(6\tau)$:
+\begin{equation}\label{eq:fricke}
+x\Bigl(-\frac1{6\tau}\Bigr)=x(\tau),
+\end{equation}
+as follows from $\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau)$ (see also \cite[(1.8)]{ES}, \cite[p.~274]{Beukers}). For $n\in\Z$ put
+\[
+\tau_n=\frac i{\sqrt{6\cdot5^n}},\qquad x_n=x(\tau_n)>0 .
+\]
+Then $-1/(6\tau_n)=\tau_{-n}$, so $x_{-n}=x_n$, and $5\tau_n=\tau_{n-2}$. For $y>0$ the product formula gives $x(iy)=e^{\pi y/6}\prod_{3\nmid m}(1+e^{-2\pi my})>1$.
+
+\begin{theorem}[CM recursion]\label{thm:cmrec}
+For every $n\in\Z$,
+\[
+\bigl(x_n^5-x_{n-2}\bigr)\bigl(x_{n-2}^5-x_n\bigr)=5\,(x_nx_{n-2})^3 .
+\]
+\end{theorem}
+\begin{proof}
+Put $\tau=\tau_n$ in~\eqref{eq:xrec}.
+\end{proof}
+
+\begin{proposition}\label{prop:x1}
+$x_1=\varphi=\frac{1+\sqrt5}2$, and $x_0=(1+\sqrt2)^{1/3}$.
+\end{proposition}
+\begin{proof}
+For $n=1$, using $x_{-1}=x_1$, the recursion becomes $(x_1^5-x_1)^2=5x_1^6$, i.e.\ $(x_1^2-x_1^{-2})^2=5$. Since $x_1>1$, this forces $x_1^2-x_1^{-2}=\sqrt5$, so $x_1^2=\varphi^2$. The value of $x_0$ is $h(i/\sqrt6)^{-1/12}$ by Beukers' evaluation.
+\end{proof}
+
+\begin{proposition}\label{prop:x3}
+The number $x_3$ is the root, greater than $\varphi$, of
+\[
+g_3(X)=X^5-(5+2\sqrt5)X^4-\tfrac{15+7\sqrt5}2X^3-\tfrac{5+\sqrt5}2X^2-\tfrac{5+3\sqrt5}2X-\tfrac{11+5\sqrt5}2 .
+\]
+Numerically $x_3=10.91229902428569929882\ldots$. The norm of $g_3$ from $\Q(\sqrt5)$ to $\Q$ is
+\[
+N_3(X)=X^{10}-10X^9-10X^8+5X^6+4X^5-5X^4+10X^2-10X-1=X^5M_1\bigl(X-X^{-1}\bigr),
+\]
+where
+\[
+M_1(T)=T^5-10T^4-5T^3-40T^2-20T-16 .
+\]
+Both $N_3$ and $M_1$ are irreducible over $\Q$; they are irreducible modulo $13$ and modulo $11$ respectively. So $[\Q(x_3):\Q]=10$. Moreover $\operatorname{disc}(M_1)=576000^2$, and $M_1(x_3-x_3^{-1})=0$.
+\end{proposition}
+\begin{proof}
+For $n=3$, Theorem~\ref{thm:cmrec} with $x_1=\varphi$ says that $x_3$ is a root of $(X^5-\varphi)(\varphi^5-X)-5\varphi^3X^3=-(X-\varphi)\,g_3(X)$. By the product formula, $x_3>\exp(\pi5^{3/2}/(6\sqrt6))>e^2>\varphi$, so $x_3$ is a root of $g_3$. The remaining assertions are polynomial computations.
+\end{proof}
+
+Since $\operatorname{disc}(M_1)$ is a square, the Galois group of $M_1$ lies in $A_5$. Corollary~\ref{cor:dihedral} below shows that it is the dihedral group $D_5$.
+
+\begin{proposition}\label{prop:Utau3}
+For every $n$,
+\[
+U(\tau_n)=\frac{5x_n^5}{x_n^5-x_{n-2}},\qquad \xi(\tau_n)=\frac{(x_n^5-x_{n-2})\,x_{n-2}^2}{5x_n^3}.
+\]
+In particular $U(\tau_3)=5.0000522854553811009748730148\ldots$ is a root of the polynomial
+\[
+Y^{10}-25Y^9+265Y^8-1550Y^7+5485Y^6-12275Y^5+19835Y^4-35850Y^3+74375Y^2-95625Y-5,
+\]
+which is irreducible modulo $13$, hence over $\Q$.
+\end{proposition}
+\begin{proof}
+At $\tau=\tau_n$ we have $P=x_n^5/x_{n-2}=U/(U-5)$ and $Q=(x_{n-2}/x_n)^3=(U-5)\xi$; solve for $U$ and $\xi$. The polynomial is the norm to $\Q$ of the characteristic polynomial of $5X^5/(X^5-\varphi)$ on $\Q(\sqrt5)[X]/(g_3)$.
+\end{proof}
+
+\subsection{Values of the Paudel--Sellers--Wang family}
+By \cite[Thm.~1.1]{PSW}, $G(0,0,0)=2$, $G(0,0,1)=U-2$ and $G(0,0,p+1)=(U-2)G(0,0,p)-G(0,0,p-1)$. Thus $G(0,0,p)=2T_p\bigl(\frac{U-2}2\bigr)$, where $T_p$ is the Chebyshev polynomial of the first kind; equivalently, $G(0,0,p)=\lambda^p+\lambda^{-p}$ if $U-2=\lambda+\lambda^{-1}$. By Proposition~\ref{prop:Utau3}, Theorem~\ref{thm:cmrec} therefore produces explicit algebraic values of every $G(0,0,p)$ at every $\tau_n$.
+
+\begin{proposition}\label{prop:lucas}
+As $n\to\infty$,
+\[
+x_n=\exp\Bigl(\frac{\pi\,5^{n/2}}{6\sqrt6}\Bigr)\bigl(1+O(e^{-2\pi5^{n/2}/\sqrt6})\bigr),\qquad
+U(\tau_n)-5\sim5\exp\Bigl(-\frac{4\pi\,5^{n/2}}{5\sqrt6}\Bigr).
+\]
+Consequently $G(0,0,p;\tau_n)\to L_{2p}$, where $L_m$ is the Lucas sequence $L_0=2$, $L_1=1$, $L_{m+1}=L_m+L_{m-1}$. These limits are $2,3,7,18,47,123,322,\ldots$. More precisely, for $p\ge1$,
+\[
+G(0,0,p;\tau_n)-L_{2p}\sim5\,p\,F_{2p}\exp\Bigl(-\frac{4\pi\,5^{n/2}}{5\sqrt6}\Bigr),
+\]
+where $F_m$ are the Fibonacci numbers.
+\end{proposition}
+\begin{proof}
+By~\eqref{eq:fricke}, $x_n=x(i5^{n/2}/\sqrt6)$, and the product formula gives the first estimate. Then $x_{n-2}/x_n^5=\exp(-\frac{\pi5^{n/2}}{6\sqrt6}(5-\frac15))(1+o(1))$, which gives the second via $U-5=5x_{n-2}/(x_n^5-x_{n-2})$. At $U=5$ we have $\lambda=\varphi^2$, so $G(0,0,p)=\varphi^{2p}+\varphi^{-2p}=L_{2p}$. Also
+\[
+\frac{dG}{dU}=\frac{p(\lambda^p-\lambda^{-p})}{\lambda-\lambda^{-1}},
+\]
+which at $\lambda=\varphi^2$ equals $p\,(\varphi^{2p}-\varphi^{-2p})/\sqrt5=pF_{2p}$.
+\end{proof}
+
+%======================================================================
+\section{\texorpdfstring{The tower of invariants $t_r$}{The tower of invariants t\_r}}\label{sec:tower}
+%======================================================================
+
+From now on we use only the odd-indexed values. For $r\ge0$ put
+\[
+\vartheta_r=\tau_{2r+1}=\frac i{5^r\sqrt{30}},\qquad X_r=x_{2r+1}=x(\vartheta_r),
+\]
+\[
+t_r=X_r-X_r^{-1},\qquad J_r=X_r^{12}+X_r^{-12}=H(\vartheta_r)+H(\vartheta_r)^{-1}.
+\]
+Thus $X_0=\varphi$, $t_0=1$ and $J_0=322$. Also $t_1=x_3-x_3^{-1}=10.8206593067730\ldots$ is a root of $M_1$ (Proposition~\ref{prop:x3}). Let
+\[
+\Lambda(T)=T^{12}+12T^{10}+54T^8+112T^6+105T^4+36T^2+2,
+\]
+so that $X^{12}+X^{-12}=\Lambda(X-X^{-1})$ and hence $J_r=\Lambda(t_r)$. Note $\Lambda(1)=322$ and $\Lambda'(1)=1728$.
+
+\subsection{The symmetric sextic}
+Let
+\begin{align*}
+\Fsx(T,S)={}&T^6+S^6-T^5S^5-5(T^5S^3+T^3S^5)-5(T^5S+TS^5)-20T^3S^3-10(T^3S+TS^3)\\
+&+5T^2S^2+5(T^4+S^4)+15(T^2+S^2)+19TS-5 .
+\end{align*}
+It is symmetric in $T$ and $S$.
+
+\begin{lemma}\label{lem:sextic}
+Let $R(X,Y)=(X^5-Y)(Y^5-X)-5X^3Y^3$. Then
+\[
+X^6Y^6\,\Fsx\bigl(X-X^{-1},\,Y-Y^{-1}\bigr)=R(X,Y)\cdot Y^6R(X,-Y^{-1}).
+\]
+Consequently $\Fsx(t_{r+1},t_r)=0$ for all $r\ge0$. Moreover $\Fsx(T,1)=(T-1)M_1(T)$.
+\end{lemma}
+\begin{proof}
+The identity is checked by expanding both sides. By Theorem~\ref{thm:cmrec} with $n=2r+3$, $R(X_{r+1},X_r)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:monotone}
+The sequence $(t_r)_{r\ge0}$ is strictly increasing. In particular $t_{r+1}\ne t_{r-1}$ for $r\ge1$.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:fricke}, $X_r=x(iy_r)$ with $y_r=5^r\sqrt{30}/6$, which increases with $r$. For $q=e^{-2\pi y}\le e^{-2\pi y_0}<0.004$,
+\[
+\frac{d}{dq}\log x(iy)=-\frac1{12q}+\sum_{3\nmid n}\frac{nq^{n-1}}{1+q^n}<-\frac1{12q}+\frac1{(1-q)^2}<0 .
+\]
+So $X_r$ increases with $r$, and so does $t_r=X_r-X_r^{-1}$.
+\end{proof}
+
+\subsection{Five-adic branching}
+Write $\Fsx(1+u,1+\varepsilon)=\sum_{j=0}^6a_j(\varepsilon)u^j$. Expanding gives
+\begin{align*}
+a_0(\varepsilon)&=\varepsilon\,(\varepsilon^5-5\varepsilon^4-35\varepsilon^3-105\varepsilon^2-150\varepsilon-90)=\varepsilon\,M_1(1+\varepsilon),\\
+a_1(\varepsilon)&=-25\varepsilon^5-125\varepsilon^4-345\varepsilon^3-525\varepsilon^2-426\varepsilon-90,\\
+a_2(\varepsilon)&=-5(5\varepsilon^5+25\varepsilon^4+72\varepsilon^3+115\varepsilon^2+105\varepsilon+30),\\
+a_3(\varepsilon)&=-5(3\varepsilon^5+15\varepsilon^4+44\varepsilon^3+72\varepsilon^2+69\varepsilon+21),\\
+a_4(\varepsilon)&=-5(\varepsilon^5+5\varepsilon^4+15\varepsilon^3+25\varepsilon^2+25\varepsilon+7),\\
+a_5(\varepsilon)&=-(\varepsilon^5+5\varepsilon^4+15\varepsilon^3+25\varepsilon^2+25\varepsilon+5),\qquad a_6(\varepsilon)=1.
+\end{align*}
+
+\begin{lemma}\label{lem:branch}
+Let $v$ denote the $5$-adic valuation on $\overline{\Q}_5$, let $s\in\overline{\Q}_5$, and consider the six roots of $\Fsx(T,s)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $v(s-1)=\alpha$ with $0<\alpha\le1/25$, then exactly one root $T$ has $v(T-1)=5\alpha$, and the other five have $v(T-1)=\alpha/5$.
+\item If $M_1(s)=0$, then $v(s-1)=1/5$, $\Fsx(T,s)=(T-1)\,G_s(T)$, and the five roots of $G_s$ satisfy $v(T-1)=1/25$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Put $\varepsilon=s-1$. Each $a_j(\varepsilon)$ has a single monomial of least valuation when $v(\varepsilon)=\alpha\in(0,1/25]$. (Compare the linear functions $v(c)+i\alpha$ of all monomials $c\varepsilon^i$: the claimed monomial is no larger at $\alpha=0$ and strictly smaller at $\alpha=1/25$.) This gives
+\[
+\bigl(v(a_0),\dots,v(a_6)\bigr)=(6\alpha,\ \alpha,\ 1+3\alpha,\ 1,\ 1,\ 5\alpha,\ 0).
+\]
+The Newton polygon of $u\mapsto\Fsx(1+u,s)$ therefore consists of a segment from $(0,6\alpha)$ to $(1,\alpha)$ of slope $-5\alpha$, and a segment from $(1,\alpha)$ to $(6,0)$ of slope $-\alpha/5$. Lemma~\ref{lem:newton} gives the claim.
+
+(b) The Newton polygon of $M_1(1+u)=u^5-5u^4-35u^3-105u^2-150u-90$ is the single segment from $(0,1)$ to $(5,0)$, so $v(s-1)=1/5$. By Lemma~\ref{lem:sextic} and symmetry, $\Fsx(1,s)=(s-1)M_1(s)=0$, so $T-1$ divides $\Fsx(T,s)$. Put $w=s-1$. The coefficients of $G_s(1+u)=\sum_{j\ge1}a_j(w)u^{j-1}$ can be reduced modulo $M_1(1+w)=0$ to polynomials of degree $\le4$ in $w$, whose monomials have distinct valuations. This gives valuations $(\frac15,\frac85,1,1,1,0)$, and hence a single Newton segment of slope $-1/25$.
+\end{proof}
+
+In the situation of the lemma, call the root of valuation $5\alpha$ (respectively $T=1$ in case (b)) the \emph{parent} of $s$, and the other five roots the \emph{children} of $s$. For $s=1$ we use the factorisation $\Fsx(T,1)=(T-1)M_1(T)$ and call the five roots of $M_1$ the children of $1$. By symmetry of $\Fsx$, if $T_0$ is a child of $s$, then $s$ is the parent of $T_0$: in Lemma~\ref{lem:branch} applied to $T_0$, whose valuation is $\alpha/5$, the parent is the unique root of valuation $\alpha$ (respectively $1$). In particular every child has exactly one parent.
+
+\subsection{\texorpdfstring{The class polynomials $M_r$}{The class polynomials M\_r}}
+Set $M_0(T)=T-1$, let $M_1$ be as above, and for $r\ge1$ define
+\[
+M_{r+1}(T)=\frac{\Res_S\bigl(M_r(S),\Fsx(T,S)\bigr)}{M_{r-1}(T)^5}.
+\]
+
+\begin{theorem}\label{thm:classpoly}
+For every $r\ge0$:
+\begin{enumerate}[label=(\roman*)]
+\item $M_r\in\Z[T]$ is monic of degree $5^r$, and for $r\ge1$ the division above is exact;
+\item for $r\ge1$, every root $\alpha\in\overline{\Q}_5$ of $M_r$ satisfies $v(\alpha-1)=5^{-r}$;
+\item $M_r$ is irreducible over $\Qf$, and for each root $\alpha$ the extension $\Qf(\alpha)/\Qf$ is totally ramified of degree $5^r$;
+\item the roots of $M_{r+1}$ are exactly the children of the roots of $M_r$, and each of them is a child of exactly one root of $M_r$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $r=0,1$ everything is either clear or contained in Lemma~\ref{lem:branch}(b) and the Newton polygon of $M_1(1+u)$. Assume (i)--(iii) for $r-1$ and $r$ (with $r\ge1$), and (iv) for $r-1$. Since $M_r$ is monic,
+\[
+\Res_S\bigl(M_r(S),\Fsx(T,S)\bigr)=\prod_{\alpha:\,M_r(\alpha)=0}\Fsx(T,\alpha).
+\]
+Fix a root $\alpha$ of $M_r$. By (iv) at level $r-1$, $\alpha$ is a child of some root $\gamma$ of $M_{r-1}$. So $\Fsx(\alpha,\gamma)=0$, and by symmetry $\gamma$ is a root of $\Fsx(T,\alpha)$. Its valuation $v(\gamma-1)$ is $5\cdot5^{-r}$ (or $\gamma=1$ if $r=1$), so $\gamma$ is the parent of $\alpha$. Hence
+\[
+\Fsx(T,\alpha)=(T-\gamma)\prod_{\beta\text{ child of }\alpha}(T-\beta).
+\]
+Each root $\gamma$ of $M_{r-1}$ has exactly five children, all roots of $M_r$. So the product of the parent factors over all $\alpha$ is $M_{r-1}(T)^5$ (the roots of $M_{r-1}$ are distinct, $M_{r-1}$ being irreducible in characteristic $0$). What remains is the product of $T-\beta$ over all children $\beta$ of all roots of $M_r$. A child $\beta$ has a unique parent, so no $\beta$ occurs for two different $\alpha$. The five children of one $\alpha$ are also distinct. Indeed, $v(\Qf(\alpha)^\times)=5^{-r}\Z$ by (iii), while $v(\beta-1)=5^{-(r+1)}$. So by Lemma~\ref{lem:newton} every irreducible factor over $\Qf(\alpha)$ of the quintic $\prod_\beta(T-\beta)$ has degree divisible by $5$. The quintic is therefore irreducible over $\Qf(\alpha)$, hence separable.
+
+The quotient is therefore a monic polynomial of degree $5\cdot5^r$ with distinct roots, all of valuation $v(\beta-1)=5^{-(r+1)}$. It has rational coefficients, and integral coefficients by Gauss's lemma (we divide an integral polynomial by a monic integral one). If $\beta$ is any of its roots, the ramification index of $\Qf(\beta)/\Qf$ is divisible by $5^{r+1}$ (Lemma~\ref{lem:newton}). So the minimal polynomial of $\beta$ over $\Qf$ has degree at least $5^{r+1}=\deg M_{r+1}$. Hence $M_{r+1}$ is irreducible over $\Qf$ and totally ramified, which gives (i)--(iv) at the next level.
+\end{proof}
+
+\begin{corollary}\label{cor:fields}
+For every $r\ge0$:
+\begin{enumerate}[label=(\alph*)]
+\item $M_r(t_r)=0$, so $M_r$ is the minimal polynomial of $t_r$ over $\Q$ and $[\Q(t_r):\Q]=5^r$;
+\item $\Q(t_r)=\Q(J_r)$, and $5$ is totally ramified in this field;
+\item $\Q(t_r)\subset\Q(t_{r+1})$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) We use induction on $r$; the cases $r=0,1$ are known. Assume $M_{r-1}(t_{r-1})=M_r(t_r)=0$ for some $r\ge1$, and fix any field embedding $\sigma\colon\Q(t_{r-1},t_r,t_{r+1})\to\overline{\Q}_5$. Then $\sigma(t_r)$ is a root of $M_r$. By Lemma~\ref{lem:sextic}, $\sigma(t_{r+1})$ and $\sigma(t_{r-1})$ are both roots of $\Fsx(T,\sigma(t_r))$, and they are distinct by Lemma~\ref{lem:monotone}. Since $\sigma(t_{r-1})$ is a root of $M_{r-1}$, it is the parent of $\sigma(t_r)$. So $\sigma(t_{r+1})$ is a child of $\sigma(t_r)$, hence a root of $M_{r+1}$ by Theorem~\ref{thm:classpoly}(iv). As $M_{r+1}$ has rational coefficients, $M_{r+1}(t_{r+1})=0$. Irreducibility over $\Qf$ implies irreducibility over $\Q$.
+
+(b) We have $\Q(J_r)\subseteq\Q(t_r)$ because $J_r=\Lambda(t_r)$. Conversely, $\Lambda(1+u)-322=1728u+u^2(\cdots)$ has integral coefficients and $5\nmid1728$. So $v(\sigma(J_r)-322)=v(\sigma(t_r)-1)=5^{-r}$ for every embedding $\sigma$. The ramification index of $5$ in $\Q(J_r)$ is therefore divisible by $5^r$, so $[\Q(J_r):\Q]\ge5^r$ and the two fields coincide. Total ramification follows from Theorem~\ref{thm:classpoly}(iii).
+
+(c) Let $\rho$ be any automorphism of $\overline{\Q}$ fixing $t_{r+1}$, and fix an embedding $\sigma\colon\overline{\Q}\to\overline{\Q}_5$. Both $\sigma(t_r)$ and $\sigma\rho(t_r)$ are roots of $M_r$ and of $\Fsx(\sigma(t_{r+1}),S)$; the first because $\rho(t_r)$ is a conjugate of $t_r$, the second by symmetry of $\Fsx$. By Lemma~\ref{lem:branch} applied with $s=\sigma(t_{r+1})$, the polynomial $\Fsx(\sigma(t_{r+1}),S)$ has only one root of valuation $5^{-r}$, namely the parent. Hence $\rho(t_r)=t_r$, and $t_r\in\Q(t_{r+1})$.
+\end{proof}
+
+\subsection{The relative quintic}
+Put $E_r=\Q(t_r)=\Q(J_r)$. Write $\Fsx(T,S)=T^6-B_5(S)T^5+5T^4-B_3(S)T^3+B_2(S)T^2+B_1(S)T+\Fsx(0,S)$, where
+\[
+B_5=S^5+5S^3+5S,\quad B_3=5S^5+20S^3+10S,\quad B_2=5S^2+15,\quad B_1=-5S^5-10S^3+19S,
+\]
+and $\Fsx(0,S)=S^6+5S^4+15S^2-5$.
+
+\begin{theorem}\label{thm:relquintic}
+For $r\ge1$ put $S=t_r$ and $R=t_{r-1}$ (so $R\in E_r$). Then the minimal polynomial of $t_{r+1}$ over $E_r$ is
+\begin{align*}
+\Theta_r(T)=\frac{\Fsx(T,S)}{T-R}={}&T^5+(R-B_5)T^4+(R^2-RB_5+5)T^3\\
+&+(R^3-R^2B_5+5R-B_3)T^2+(R^4-R^3B_5+5R^2-RB_3+B_2)T\\
+&+R^5-R^4B_5+5R^3-R^2B_3+RB_2+B_1 .
+\end{align*}
+In particular $[E_{r+1}:E_r]=5$, and
+\[
+\mathrm{Tr}_{E_{r+1}/E_r}(t_{r+1})=t_r^5+5t_r^3+5t_r-t_{r-1},\qquad
+N_{E_{r+1}/E_r}(t_{r+1})=\frac{t_r^6+5t_r^4+15t_r^2-5}{t_{r-1}} .
+\]
+For $r\ge2$ also $N_{E_{r+1}/E_r}(1-t_{r+1})=(t_r-1)M_1(t_r)/(1-t_{r-1})$.
+\end{theorem}
+\begin{proof}
+Synthetic division of $\Fsx(T,S)$ by $T-R$ gives $\Theta_r$, with remainder $\Fsx(R,S)=0$. By Corollary~\ref{cor:fields}, $E_r\subset E_{r+1}$ and $[E_{r+1}:E_r]=5^{r+1}/5^r=5$. Since $t_{r+1}$ is a root of the monic quintic $\Theta_r$, that quintic is its minimal polynomial. The trace is minus the coefficient of $T^4$. For the norm, evaluate at $T=0$: $\Fsx(0,S)=-R\,\Theta_r(0)$, and $N(t_{r+1})=-\Theta_r(0)$ since the degree is odd. Similarly $\Theta_r(1)=\Fsx(1,S)/(1-R)$ with $\Fsx(1,S)=(S-1)M_1(S)$.
+\end{proof}
+
+\begin{theorem}[Eisenstein property]\label{thm:eisenstein}
+Let $r\ge1$ and let $\mathfrak p_r$ be the unique prime of $E_r$ above $5$. Then $\Theta_r(1+u)$ is an Eisenstein polynomial at $\mathfrak p_r$, and $t_{r+1}-1$ is a uniformiser of the completion of $E_{r+1}$ at its prime above $5$.
+\end{theorem}
+\begin{proof}
+Normalise $\ord_{\mathfrak p_r}$ so that its value group is $\Z$. Since $e(\mathfrak p_r/5)=5^r$ and $v(t_r-1)=5^{-r}$, we have $\ord_{\mathfrak p_r}(t_r-1)=1$. The roots of $\Theta_r(1+u)$ are $\beta-1$ for the five children $\beta$ of $t_r$, so they have $\ord_{\mathfrak p_r}$ equal to $1/5$. The constant coefficient is their product up to sign, so it has order $1$. The $k$-th elementary symmetric function ($1\le k\le4$) has order at least $k/5>0$; being an element of $E_r$, its order is then at least $1$. The leading coefficient is $1$.
+\end{proof}
+
+\subsection{The first layers explicitly}
+For $r=1$, eliminating $t_1$ from $M_1(t_1)=0$ and $J_1=\Lambda(t_1)$ gives the polynomial of $J_1$:
+\begin{align*}
+C_1(Y)={}&Y^5-2850986092490Y^4-6962121607640Y^3+60670882608560Y^2\\
+&-38351326832560Y-3062461682170912 .
+\end{align*}
+With $s=t_1$, the relative quintic $\Theta_1$, reduced modulo $M_1(s)$, is
+\begin{align*}
+\Theta_1(T)={}&T^5-(10s^4+10s^3+40s^2+25s+15)T^4-(10s^4+10s^3+40s^2+25s+10)T^3\\
+&-(60s^4+55s^3+240s^2+135s+90)T^2-(60s^4+55s^3+235s^2+135s+75)T\\
+&-(110s^4+90s^3+435s^2+216s+155).
+\end{align*}
+The next class polynomial is
+\begin{align*}
+M_2(T)={}&T^{25}-154725T^{24}-1146575T^{23}-9765725T^{22}-51088100T^{21}-250351760T^{20}\\
+&-997593300T^{19}-3582093500T^{18}-11338970250T^{17}-32386050750T^{16}\\
+&-83580007530T^{15}-196445934750T^{14}-419624279700T^{13}-822322413300T^{12}\\
+&-1462435912500T^{11}-2392103875740T^{10}-3529372966575T^9-4775735746725T^8\\
+&-5758355288575T^7-6304160494125T^6-6007079479120T^5-5074486942900T^4\\
+&-3543529144000T^3-2061257142400T^2-843472358400T-218322850816 .
+\end{align*}
+It is irreducible modulo $11$, which confirms Theorem~\ref{thm:classpoly} independently. The polynomial $M_3$ of degree $125$ has integer coefficients with up to $76$ digits; it is listed in the accompanying repository. The degree-$500$ ring class polynomial of discriminant $-120\cdot5^6$ is never needed.
+
+%======================================================================
+\section{The class field interpretation}\label{sec:cft}
+%======================================================================
+
+Let $K=\Q(\sqrt{-30})$, $\omega=\sqrt{-30}$, $\OK=\Z[\omega]$, and for $r\ge0$ let $\Or=\Z+5^r\OK$, an order of discriminant $\Delta_r=-120\cdot25^r$. Let $\RC_r$ be its ring class field.
+
+\subsection{The class groups}
+\begin{proposition}\label{prop:classgroup}
+For every $r\ge0$,
+\[
+\Cl(\Or)\cong C_{5^r}\times C_2\times C_2,\qquad h(\Delta_r)=4\cdot5^r .
+\]
+Let $\mathfrak p_2,\mathfrak p_3$ be the prime ideals of $\OK$ above $2$ and $3$ (both ramified), and let $A_r\subset\Cl(\Or)$ be the subgroup generated by the classes of $\mathfrak p_2\cap\Or$ and $\mathfrak p_3\cap\Or$. Then $A_r\cong C_2\times C_2$ is the full $2$-torsion of $\Cl(\Or)$, and $\Cl(\Or)/A_r\cong C_{5^r}$.
+\end{proposition}
+\begin{proof}
+The reduced forms of discriminant $-120$ are $[1,0,30],[2,0,15],[3,0,10],[5,0,6]$. Each is its own inverse, so $\Cl(\OK)\cong C_2\times C_2$. Since $\OK^\times=\Or^\times=\{\pm1\}$, there is an exact sequence \cite[\S7.D]{Cox}
+\[
+1\to(\OK/5^r\OK)^\times/(\Z/5^r\Z)^\times\to\Cl(\Or)\to\Cl(\OK)\to1 .
+\]
+
+The kernel is cyclic of order $5^r$. Indeed, $a+b\omega$ is a unit modulo $5^r$ if and only if $5\nmid a$, because $a^2+30b^2\equiv a^2\pmod 5$. So every class has a unique representative $1+c\omega$ with $c\in\Z/5^r\Z$. The group law becomes $c\star d=(c+d)/(1-30cd)$. The $5$-adic series $\ell(c)=\sum_{n\ge0}(-1)^n\frac{30^n}{2n+1}c^{2n+1}$, a $5$-adic form of $\frac1{\sqrt{30}}\arctan(\sqrt{30}\,c)$, satisfies $\ell(c\star d)=\ell(c)+\ell(d)$; this is the addition formula for $\arctan$. All coefficients of $\ell$ beyond the first are divisible by $5$, so $v_5(\ell(c))=v_5(c)$. Using $\ell(c)-\ell(d)=\ell\bigl(c\star(-d)\bigr)$ and $v_5\bigl(c\star(-d)\bigr)=v_5\bigl((c-d)/(1+30cd)\bigr)=v_5(c-d)$, reduction modulo $5^r$ makes $\ell$ a well-defined injective homomorphism $(\Z/5^r\Z,\star)\to(\Z/5^r\Z,+)$. Between finite groups of the same order, it is an isomorphism.
+
+The ideals $\mathfrak p_\ell\cap\Or$ ($\ell=2,3$) are prime to the conductor. Their squares are $\ell\,\Or$, and they map to the classes of $[2,0,15]$ and $[3,0,10]$, which generate $\Cl(\OK)$. So $A_r\cong C_2\times C_2$ maps isomorphically onto $\Cl(\OK)$. The kernel has odd order, so it meets $A_r$ trivially, and $\Cl(\Or)$ is the direct product of the kernel and $A_r$.
+\end{proof}
+
+\subsection{The eta quotient as a class invariant}
+Let $w_{2,3}(z)=\eta(z/2)\eta(z/3)/\bigl(\eta(z/6)\eta(z)\bigr)$ be the double eta quotient of Enge and Schertz. With $z_r=6\vartheta_r$ we have $w_{2,3}(z_r)=x(\vartheta_r)=X_r$. Moreover $z_r=\bigl(-B+\sqrt{\Delta_r}\bigr)/(2A)$ for the primitive form $[A,B,C]=[5^{2r+1},0,6]$ of discriminant $\Delta_r$.
+
+\begin{proposition}[Enge--Schertz]\label{prop:ES}
+$H(\vartheta_r)=w_{2,3}(z_r)^{12}$ lies in $\RC_r$, and the Artin symbols of $\mathfrak p_2\cap\Or$ and $\mathfrak p_3\cap\Or$ both send $H(\vartheta_r)$ to $H(\vartheta_r)^{-1}$. Consequently $J_r=H(\vartheta_r)+H(\vartheta_r)^{-1}$ lies in the fixed field $\RC_r^{A_r}$.
+\end{proposition}
+\begin{proof}
+This is \cite[Thms.~1 and 5]{ES}, applied with the ramified primes $p_1=2$, $p_2=3$ and exponent $e=12$. The hypotheses are: $e(p_1-1)(p_2-1)=24\equiv0\pmod{24}$; the conductor $5^r$ is prime to $6$; both $2$ and $3$ ramify in $K$; and the form $[5^{2r+1},0,6]$ has $\gcd(A,6)=1$ and $6\mid C$. By \cite[Thm.~5]{ES}, the classes of the two ramified prime ideals act on $w_{2,3}^e(z_r)$ by reciprocal transformations $w\mapsto c/w$, where $c$ is a sign or a quadratic symbol raised to the power $e$. For the even exponent $e=12$ this gives $c=1$. Under the bijection between ideals of $\OK$ and of $\Or$ prime to the conductor \cite[Prop.~7.20]{Cox}, the ramified prime ideals used in \cite{ES} correspond to $\mathfrak p_2\cap\Or$ and $\mathfrak p_3\cap\Or$.
+\end{proof}
+
+\begin{theorem}\label{thm:cft}
+For every $r\ge0$,
+\[
+K(J_r)=\RC_r^{A_r},\qquad \Gal(K(J_r)/K)\cong C_{5^r},\qquad \Gal(K(J_r)/\Q)\cong D_{5^r},
+\]
+where $D_m$ is the dihedral group of order $2m$. The field $\Q(J_r)=\Q(t_r)$ is the fixed field of complex conjugation in $K(J_r)$.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:ES}, $K(J_r)\subseteq\RC_r^{A_r}$, and $[\RC_r^{A_r}:K]=5^r$ by Proposition~\ref{prop:classgroup}. Since $J_r$ is real and $K$ is not, $[K(J_r):K]=[\Q(J_r):\Q]=5^r$ by Corollary~\ref{cor:fields}. So the two fields are equal. Their Galois group over $K$ is $\Cl(\Or)/A_r\cong C_{5^r}$, and complex conjugation acts on it by inversion, which gives $D_{5^r}$.
+\end{proof}
+
+\begin{corollary}\label{cor:dihedral}
+For $r\ge1$ the normal closure of $\Q(t_r)$ over $\Q$ is $K(J_r)$, with Galois group $D_{5^r}$. For $r=1$ this means $M_1$ has Galois group $D_5$, and the unique quadratic subfield of its splitting field is $\Q(\sqrt{-30})$.
+\end{corollary}
+\begin{proof}
+$\Q(J_r)$ is the fixed field of a reflection in $D_{5^r}$. Since $5^r>1$ is odd, the subgroup generated by a reflection has trivial core, so the normal closure is all of $K(J_r)$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:cft} predicts how $M_r$ factors modulo a prime $p\nmid30\operatorname{disc}(M_r)$. If $p$ is inert in $K$, the Frobenius is a reflection and $M_r$ has exactly one root modulo $p$. If $p$ splits in $K$ and the class of a prime above $p$ lies in $A_r$, then $M_r$ splits completely. Otherwise $M_r$ has no root modulo $p$. We checked this for every such prime $p<20000$ when $r=1$, and $p<60000$ when $r=2$, with no exception. This confirms the use of \cite{ES} independently.
+\end{remark}
+
+\subsection{\texorpdfstring{The anticyclotomic $\Z_5$-extension}{The anticyclotomic Z5-extension}}
+\begin{theorem}\label{thm:zp}
+Let $L_r=K(J_r)$. Then $L_0\subset L_1\subset L_2\subset\cdots$. The union $L_\infty=\bigcup_rL_r$ satisfies $\Gal(L_\infty/K)\cong\Z_5$, and complex conjugation $\iota$ acts by $\iota\gamma\iota^{-1}=\gamma^{-1}$. Thus $L_\infty$ is the anticyclotomic $\Z_5$-extension of $K$, and $J_r=H\bigl(\frac i{5^r\sqrt{30}}\bigr)+H\bigl(\frac i{5^r\sqrt{30}}\bigr)^{-1}$ generates its $r$-th layer over $K$.
+\end{theorem}
+\begin{proof}
+The inclusions follow from Corollary~\ref{cor:fields}(c). Since $[L_{r+1}:L_r]=5$, the restriction maps $\Gal(L_{r+1}/K)\to\Gal(L_r/K)$ are the surjections $C_{5^{r+1}}\to C_{5^r}$, and the inverse limit is $\Z_5$. Complex conjugation acts by inversion at every finite level, hence on the limit.
+
+Finally, $K$ has exactly one anticyclotomic $\Z_5$-extension. The compositum of all $\Z_5$-extensions of an imaginary quadratic field has Galois group $\Z_5^2$, on which complex conjugation acts with eigenvalues $+1$ and $-1$ \cite[\S13.1]{Washington}; the anticyclotomic $\Z_5$-extension corresponds to the $(-1)$-eigenquotient. So $L_\infty$ is that extension.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{c|ccccc}
+$r$ & 0 & 1 & 2 & 3 & $\cdots$\\\hline
+$h(\Delta_r)$ & 4 & 20 & 100 & 500 & $\cdots$\\
+$[\Q(J_r):\Q]$ & 1 & 5 & 25 & 125 & $\cdots$
+\end{tabular}
+\end{center}
+
+\begin{remark}
+In the language of Ramanujan's class invariants, the single symmetric sextic $\Fsx$ climbs the $5$-primary part of the ring class tower of $\Q(\sqrt{-30})$ one conductor step at a time. Each step is a totally ramified Eisenstein quintic over the previous layer (Theorem~\ref{thm:eisenstein}). The absolute class polynomials come from the resultant recursion of Theorem~\ref{thm:classpoly}.
+\end{remark}
+
+%======================================================================
+\appendix
+\section{Computational verification}\label{app:verify}
+%======================================================================
+
+Every finite computation used in the proofs is reproduced by four Python scripts in the repository \url{https://github.com/ramanujamath/level30-eta-degree5-modular-equation}. They need only the Python standard library: exact integer and rational arithmetic, and the \texttt{decimal} module for high-precision real numbers. Running \texttt{python3 verification/run\_all.py} performs $170$ checks in under a minute.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}}
+\toprule
+Script & What it verifies\\\midrule
+\texttt{check\_A\_\allowbreak qseries.py} & $q$-expansions, Newman conditions and cusp orders; Theorem~\ref{thm:elliptic} (the weight-$18$ form vanishes through $q^{150}$, Sturm bound $108$); Proposition~\ref{prop:weierstrass}; Theorem~\ref{thm:quintic} (vanishing through $q^{674}$; the bound $155$ is recomputed from the monomial support); Proposition~\ref{prop:mod5}; Propositions~\ref{prop:U-5}--\ref{prop:reverse}; Theorems~\ref{thm:traces}, \ref{thm:recurrence}; Corollary~\ref{cor:mod5}; Theorems~\ref{thm:tower5}--\ref{thm:tower125} for several $(k,s)$, and the failure of the natural analogues for smaller $k$; Proposition~\ref{prop:hU} and Beukers' expansion $g=\sum A_nh^n$.\\
+\texttt{check\_B\_\allowbreak singular\_\allowbreak values.py} & Proposition~\ref{prop:singular} (the factorisation over $\Q(\sqrt2)$ and the values to $120$ digits); Theorem~\ref{thm:reciprocal} and~\eqref{eq:fricke}; Theorem~\ref{thm:cmrec}; Propositions~\ref{prop:x1}--\ref{prop:lucas}, including an exact characteristic-polynomial computation of the degree-$10$ polynomial of $U(\tau_3)$.\\
+\texttt{check\_C\_\allowbreak tower.py} & Lemma~\ref{lem:sextic}; the coefficients $a_j(\varepsilon)$ and Lemma~\ref{lem:branch}; $\Lambda$, $C_1$, $\Theta_1$, $M_2$; Theorem~\ref{thm:classpoly} for $r\le2$ (including the explicit $M_3$, whose $5$-adic Newton polygon is a single segment of slope $-1/125$); Theorem~\ref{thm:relquintic} as a polynomial identity; Theorem~\ref{thm:eisenstein} for $r=1$; the numerical values $t_r$, $r\le3$, as roots of $M_r$ to $300$ digits.\\
+\texttt{check\_D\_\allowbreak class\_\allowbreak groups.py} & Proposition~\ref{prop:classgroup} for $r\le3$ by explicit composition of forms; cyclicity of $(\OK/5^r)^\times/(\Z/5^r)^\times$ for $r\le5$; the Frobenius test of Theorem~\ref{thm:cft} for $r=1,2$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Declarations}
+\textbf{Author contributions.} Sumit Kumar Jha is the sole author and is responsible for the mathematical content, computational verification, interpretation, writing and final approval of the manuscript.\\
+\textbf{Funding.} No external funding was received for this work.\\
+\textbf{Conflict of interest.} The author declares no conflict of interest.\\
+\textbf{Data availability.} No datasets were generated or analysed. The code reproducing all computations is available at \url{https://github.com/ramanujamath/level30-eta-degree5-modular-equation}.
+
+\begin{thebibliography}{99}
+\bibitem{Apostol} T.~M. Apostol, \emph{Modular Functions and Dirichlet Series in Number Theory}, 2nd ed., Graduate Texts in Mathematics 41, Springer, New York, 1990.
+\bibitem{Beukers} F.~Beukers, Irrationality proofs using modular forms, \emph{Ast\'erisque} 147--148 (1987), 271--283.
+\bibitem{Cox} D.~A. Cox, \emph{Primes of the Form $x^2+ny^2$}, 2nd ed., Wiley, Hoboken, NJ, 2013.
+\bibitem{DS} F.~Diamond and J.~Shurman, \emph{A First Course in Modular Forms}, Graduate Texts in Mathematics 228, Springer, New York, 2005.
+\bibitem{ES} A.~Enge and R.~Schertz, Singular values of multiple eta-quotients for ramified primes, \emph{LMS J. Comput. Math.} 16 (2013), 407--418.
+\bibitem{HPR} R.~Hemmecke, P.~Paule and C.-S. Radu, Computer-assisted construction of Ramanujan--Sato series for $1/\pi$, \emph{Ramanujan J.} 69 (2026), Article 73; also RISC Report 25-01.
+\bibitem{LMFDB} The LMFDB Collaboration, \emph{The L-functions and Modular Forms Database}, elliptic curve 15.a6, \url{https://www.lmfdb.org/EllipticCurve/Q/15/a/6}.
+\bibitem{Ono} K.~Ono, \emph{The Web of Modularity: Arithmetic of the Coefficients of Modular Forms and $q$-series}, CBMS Regional Conference Series in Mathematics 102, AMS, Providence, RI, 2004.
+\bibitem{PSW} B.~Paudel, J.~A. Sellers and H.~Wang, Eta-quotient representations for a three parameter family of modular functions associated with the Rogers--Ramanujan continued fraction, arXiv:2609.13131 (2026).
+\bibitem{Rademacher} H.~Rademacher, \emph{Topics in Analytic Number Theory}, Grundlehren der mathematischen Wissenschaften 169, Springer, Berlin, 1973.
+\bibitem{Ramanujan} S.~Ramanujan, Modular equations and approximations to $\pi$, \emph{Quart. J. Math.} 45 (1914), 350--372.
+\bibitem{Washington} L.~C. Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Graduate Texts in Mathematics 83, Springer, New York, 1997.
+\bibitem{Serre} J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67, Springer, New York, 1979.
+\end{thebibliography}
+
+\end{document}
