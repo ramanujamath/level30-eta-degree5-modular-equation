@@ -4,11 +4,9 @@
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
-\usepackage{array}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{}
 \setlength{\emergencystretch}{3em}
 
@@ -137,10 +135,10 @@ for one fixed symmetric polynomial $\Fsx(T,S)$ of bidegree $(6,6)$.
 
 Parts (i) and (ii) of Theorem~D use only the modular equation and $5$-adic Newton polygons. Class field theory enters only in~(iii).
 
-\paragraph{Organisation.} Section~\ref{sec:prelim} fixes notation and collects the standard tools. Sections~\ref{sec:elliptic}--\ref{sec:towers} treat the $q$-series side. Sections~\ref{sec:apery}--\ref{sec:cm} pass to CM values. Sections~\ref{sec:tower} and~\ref{sec:cft} contain the arithmetic of the resulting tower. Appendix~\ref{app:verify} describes the computer checks.
+\paragraph{Organisation.} Section~\ref{sec:prelim} fixes notation and collects the standard tools. Sections~\ref{sec:elliptic}--\ref{sec:towers} treat the $q$-series side. Sections~\ref{sec:apery}--\ref{sec:cm} pass to CM values. Sections~\ref{sec:tower} and~\ref{sec:cft} contain the arithmetic of the resulting tower.
 
-\paragraph{On computations.} Several proofs end in a finite check: a $q$-expansion vanishes up to a stated order, a polynomial identity holds, a resultant has a stated value. All such checks are exact integer or rational computations. Decimal values in the text are for illustration only. Scripts that reproduce every check are available at
-\url{https://github.com/ramanujamath/level30-eta-degree5-modular-equation}.
+\paragraph{On computations.} The proofs of Theorems~\ref{thm:elliptic}, \ref{thm:quintic} and~\ref{thm:traces} each end in a finite check that is too long to do by hand: a $q$-expansion with integer coefficients vanishes up to a stated order. Code for these three checks is available at
+\url{https://github.com/ramanujamath/level30-eta-degree5-modular-equation}. The other computations are routine algebra with explicit polynomials and power series. Decimal values in the text are for illustration only.
 
 %======================================================================
 \section{Notation and background}\label{sec:prelim}
@@ -857,7 +855,7 @@ M_2(T)={}&T^{25}-154725T^{24}-1146575T^{23}-9765725T^{22}-51088100T^{21}-2503517
 &-5758355288575T^7-6304160494125T^6-6007079479120T^5-5074486942900T^4\\
 &-3543529144000T^3-2061257142400T^2-843472358400T-218322850816 .
 \end{align*}
-It is irreducible modulo $11$, which confirms Theorem~\ref{thm:classpoly} independently. The polynomial $M_3$ of degree $125$ has integer coefficients with up to $76$ digits; it is listed in the accompanying repository. The degree-$500$ ring class polynomial of discriminant $-120\cdot5^6$ is never needed.
+It is irreducible modulo $11$, which confirms Theorem~\ref{thm:classpoly} independently. The degree-$500$ ring class polynomial of discriminant $-120\cdot5^6$ is never needed.
 
 %======================================================================
 \section{The class field interpretation}\label{sec:cft}
@@ -913,7 +911,7 @@ $\Q(J_r)$ is the fixed field of a reflection in $D_{5^r}$. Since $5^r>1$ is odd,
 \end{proof}
 
 \begin{remark}
-Theorem~\ref{thm:cft} predicts how $M_r$ factors modulo a prime $p\nmid30\operatorname{disc}(M_r)$. If $p$ is inert in $K$, the Frobenius is a reflection and $M_r$ has exactly one root modulo $p$. If $p$ splits in $K$ and the class of a prime above $p$ lies in $A_r$, then $M_r$ splits completely. Otherwise $M_r$ has no root modulo $p$. We checked this for every such prime $p<20000$ when $r=1$, and $p<60000$ when $r=2$, with no exception. This confirms the use of \cite{ES} independently.
+Theorem~\ref{thm:cft} predicts how $M_r$ factors modulo a prime $p\nmid30\operatorname{disc}(M_r)$. If $p$ is inert in $K$, the Frobenius is a reflection and $M_r$ has exactly one root modulo $p$. If $p$ splits in $K$ and the class of a prime above $p$ lies in $A_r$, then $M_r$ splits completely. Otherwise $M_r$ has no root modulo $p$.
 \end{remark}
 
 \subsection{\texorpdfstring{The anticyclotomic $\Z_5$-extension}{The anticyclotomic Z5-extension}}
@@ -938,32 +936,12 @@ $[\Q(J_r):\Q]$ & 1 & 5 & 25 & 125 & $\cdots$
 In the language of Ramanujan's class invariants, the single symmetric sextic $\Fsx$ climbs the $5$-primary part of the ring class tower of $\Q(\sqrt{-30})$ one conductor step at a time. Each step is a totally ramified Eisenstein quintic over the previous layer (Theorem~\ref{thm:eisenstein}). The absolute class polynomials come from the resultant recursion of Theorem~\ref{thm:classpoly}.
 \end{remark}
 
-%======================================================================
-\appendix
-\section{Computational verification}\label{app:verify}
-%======================================================================
-
-Every finite computation used in the proofs is reproduced by four Python scripts in the repository \url{https://github.com/ramanujamath/level30-eta-degree5-modular-equation}. They need only the Python standard library: exact integer and rational arithmetic, and the \texttt{decimal} module for high-precision real numbers. Running \texttt{python3 verification/run\_all.py} performs $170$ checks in under a minute.
-
-\begin{center}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}}
-\toprule
-Script & What it verifies\\\midrule
-\texttt{check\_A\_\allowbreak qseries.py} & $q$-expansions, Newman conditions and cusp orders; Theorem~\ref{thm:elliptic} (the weight-$18$ form vanishes through $q^{150}$, Sturm bound $108$); Proposition~\ref{prop:weierstrass}; Theorem~\ref{thm:quintic} (vanishing through $q^{674}$; the bound $155$ is recomputed from the monomial support); Proposition~\ref{prop:mod5}; Propositions~\ref{prop:U-5}--\ref{prop:reverse}; Theorems~\ref{thm:traces}, \ref{thm:recurrence}; Corollary~\ref{cor:mod5}; Theorems~\ref{thm:tower5}--\ref{thm:tower125} for several $(k,s)$, and the failure of the natural analogues for smaller $k$; Proposition~\ref{prop:hU} and Beukers' expansion $g=\sum A_nh^n$.\\
-\texttt{check\_B\_\allowbreak singular\_\allowbreak values.py} & Proposition~\ref{prop:singular} (the factorisation over $\Q(\sqrt2)$ and the values to $120$ digits); Theorem~\ref{thm:reciprocal} and~\eqref{eq:fricke}; Theorem~\ref{thm:cmrec}; Propositions~\ref{prop:x1}--\ref{prop:lucas}, including an exact characteristic-polynomial computation of the degree-$10$ polynomial of $U(\tau_3)$.\\
-\texttt{check\_C\_\allowbreak tower.py} & Lemma~\ref{lem:sextic}; the coefficients $a_j(\varepsilon)$ and Lemma~\ref{lem:branch}; $\Lambda$, $C_1$, $\Theta_1$, $M_2$; Theorem~\ref{thm:classpoly} for $r\le2$ (including the explicit $M_3$, whose $5$-adic Newton polygon is a single segment of slope $-1/125$); Theorem~\ref{thm:relquintic} as a polynomial identity; Theorem~\ref{thm:eisenstein} for $r=1$; the numerical values $t_r$, $r\le3$, as roots of $M_r$ to $300$ digits.\\
-\texttt{check\_D\_\allowbreak class\_\allowbreak groups.py} & Proposition~\ref{prop:classgroup} for $r\le3$ by explicit composition of forms; cyclicity of $(\OK/5^r)^\times/(\Z/5^r)^\times$ for $r\le5$; the Frobenius test of Theorem~\ref{thm:cft} for $r=1,2$.\\
-\bottomrule
-\end{tabular}
-\end{center}
-
 \section*{Declarations}
 \textbf{Author contributions.} The author is the sole author and is responsible for the mathematical content, computational verification, interpretation, writing and final approval of the manuscript.\\
 \textbf{Funding.} No external funding was received for this work.\\
 \textbf{Conflict of interest.} The author declares no conflict of interest.\\
 \textbf{Data availability.} No datasets were generated or analysed.\\
-\textbf{Code availability.} The code reproducing all computations is available at \url{https://github.com/ramanujamath/level30-eta-degree5-modular-equation}.\\
+\textbf{Code availability.} Code for the $q$-expansion checks in the proofs of Theorems~\ref{thm:elliptic}, \ref{thm:quintic} and~\ref{thm:traces} is available at \url{https://github.com/ramanujamath/level30-eta-degree5-modular-equation}.\\
 \textbf{Ethics approval and consent.} Not applicable; this work involved no human participants, human data or animals.
 
 \begin{thebibliography}{99}
